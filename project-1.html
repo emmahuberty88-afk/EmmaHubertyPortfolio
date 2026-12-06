@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PACE Running Wearable | Emma Huberty</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <nav class="topbar">
+    <div class="wrap">
+      <a class="name-sm" href="index.html">Emma Huberty</a>
+      <a class="back" href="index.html">&larr; All projects</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero wrap">
+      <div class="hero-frame">
+        <img src="images/night-run-hero.jpg" alt="Night Run Headband prototype">
+      </div>
+      <div class="hero-text">
+        <h1 class="project-title">PACE Running Wearable</h1>
+        <p class="project-desc">A wearable prototype for night runners. A GPS module logs speed and distance, an LED matrix makes the runner visible to drivers and increases flame animation height and color as they speed up, and the run's stats scroll across the display afterward at the push of a button.</p>
+      </div>
+    </section>
+
+    <!-- REQUIREMENTS -->
+    <section class="project-section">
+      <div class="wrap">
+        <div class="section-label">
+          <span class="big">01</span>
+          <h2 class="section-title" style="font-size: 32px;">Requirements</h2>
+        </div>
+        <div>
+          <div class="text">
+            <p>I love my analog watch and don't want to replace it, but I wanted to see my own speed and distance after a run. A Garmin or Apple Watch is more than I need, and an app like Strava adds work and social pressure. The goal was an expressive device that records a run and shows the stats afterward, without disturbing the run itself.</p>
+            <h3>Wearability</h3>
+            <ul>
+              <li>Comfortable on the head, and warm on the ears while staying semi-breathable</li>
+              <li>Stays in place for a 3-mile run, potentially anchored around a ponytail</li>
+              <li>Holds AirPods against the head so they don't fall out</li>
+              <li>Looks good in daylight, not just at night</li>
+            </ul>
+
+            <h3>Function</h3>
+            <ul>
+              <li>Reliable GPS tracking of distance and speed for a full 3-mile run</li>
+              <li>LED display that makes the runner visible to drivers</li>
+              <li>LED color that changes with the runner's speed</li>
+              <li>Sewable circuit that stays flexible and keeps working while worn</li>
+            </ul>
+          </div>
+          <div class="shots">
+            <figure>
+              <div class="shot"><img src="images/nicesketch.jpg" alt="Early concept sketch"></div>
+              <figcaption>Early concept sketch</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="project-section">
+      <div class="wrap">
+        <div class="section-label">
+          <span class="big">02</span>
+          <h2 class="section-title">Process</h2>
+        </div>
+        <div>
+          <div class="text">
+            <h3>Concept</h3>
+            <p>The headband combines four features: a GPS module that tracks distance and speed, an LED matrix that lights the runner up for traffic, built-in pockets that hold AirPods in place, and LEDs that move toward warmer colors the faster the runner goes. The circuit is built with conductive thread so the electronics can be sewn directly into the fabric.</p>
+            <div class="shots">
+              <figure>
+                <div class="shot"><img src="images/startsetup.jpeg" alt="Sewn conductive thread circuit"></div>
+                <figcaption>Starting materials set up</figcaption>
+              </figure>
+              <figure>
+                <div class="shot"><img src="images/pattern.jpeg" alt="LED matrix sewn into the headband"></div>
+                <figcaption>Hat pattern</figcaption>
+              </figure>
+            </div>
+            <div class="shots">
+              <figure>
+                <div class="shot"><img src="images/conductivethread.jpeg" alt="Sewn conductive thread circuit"></div>
+                <figcaption>Conductive thread circuit</figcaption>
+              </figure>
+              <figure>
+                <div class="shot"><img src="images/sewnmatrix.jpg" alt="LED matrix sewn into the headband"></div>
+                <figcaption>LED matrix sewn into mesh</figcaption>
+              </figure>
+            </div>
+              <div class="shots">
+            <figure>
+              <div class="shot">
+                <video controls preload="metadata" poster="images/video-poster.jpg">
+                  <source src="videos/ppp.mp4" type="video/mp4">
+                  Your browser does not support the video tag.
+                </video>
+              </div>
+              <figcaption>Process Video - A.K.A Emma's Process Podcast</figcaption>
+            </figure>
+          </div>
+
+            <h3>Challenges and solutions</h3>
+            <p>Most of the build was problem solving across three areas: hardware, circuit reliability, and fit.</p>
+
+            <h3>Hardware and code</h3>
+            <dl class="fixes">
+              <div>
+                <dt>Ordered the wrong LED screen (it came with a plug) and the wrong battery size for the large matrix, so the matrix couldn't be tested on the small battery</dt>
+                <dd>Soldered and sewed conductive-thread connections so the large LEDs could be tested on a portable charger battery</dd>
+              </div>
+              <div>
+                <dt>Microcontroller stuck in bootloader mode and couldn't be reset without wiping the board</dt>
+                <dd>Replaced the board</dd>
+              </div>
+              <div>
+                <dt>GPS wouldn't work with the small test LED strip because not enough power came through the boost converter</dt>
+                <dd>Resolved, giving a working small LED and GPS system</dd>
+              </div>
+              <div>
+                <dt>GPS stopped working with the large LED matrix even though it had power and was sending data the microcontroller received</dt>
+                <dd>Found that GPS transmissions were blocked while the microcontroller was sending to the matrix, and coded the two to transmit at opposite intervals</dd>
+              </div>
+              <div>
+                <dt>No way to tell whether the GPS was working with the large LEDs</dt>
+                <dd>Added a "no GPS fix" mode that gives a visual signal on the LEDs</dd>
+              </div>
+              <div>
+                <dt>GPS can't get a fix indoors</dt>
+                <dd>Ran all animation and GPS testing outdoors</dd>
+              </div>
+              <div>
+                <dt>The flame animation needed several rounds of work, starting with it being rotated the wrong way</dt>
+                <dd>Iterated on its orientation and look across multiple versions</dd>
+              </div>
+            </dl>
+
+            <h3>Circuit reliability</h3>
+            <dl class="fixes">
+              <div>
+                <dt>Crossing conductive threads caused the LED matrix to glitch</dt>
+                <dd>Hot-glued loose threads and sewed threads onto separate fabric layers so they never touch</dd>
+              </div>
+              <div>
+                <dt>Soldered conductive-thread joints kept breaking</dt>
+                <dd>Encased every solder point in hot glue, which makes them permanent with no further access</dd>
+              </div>
+              <div>
+                <dt>With the microcontroller and electronics sewn into pockets, there is very little access after assembly</dt>
+                <dd>For the next version, build snug slide-in pockets closed with snaps or velcro</dd>
+              </div>
+            </dl>
+
+            <h3>Fit and comfort</h3>
+            <dl class="fixes">
+              <div>
+                <dt>The rigid LED panel didn't fit the first pocket, wasn't attached to the hat, and was hard to feed through the sewing machine</dt>
+                <dd>Pinned the LEDs inside the mesh fabric, sewed around the edges, and stripped the machine down to its smallest setup</dd>
+              </div>
+              <div>
+                <dt>The hat wouldn't stretch over a head with non-stretch electronics at the back and a rigid matrix at the front</dt>
+                <dd>Sewed a stretchy fabric panel into the one side with no conductive thread to widen the opening</dd>
+              </div>
+              <div>
+                <dt>Wires and solder points were uncomfortable against the skin</dt>
+                <dd>Layered fabric between the electronics and the head, measured for a snug fit, and hot-glued over all sharp points</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMPACT -->
+    <section class="project-section">
+      <div class="wrap">
+        <div class="section-label">
+          <span class="big">03</span>
+          <h2 class="section-title">Impact</h2>
+        </div>
+        <div>
+          <div class="text">
+            <p>This is the first prototype of a multifunctional running device that tracks personal stats without getting in the way of the run. When the run ends, the stats scroll across the LED screen.</p>
+
+            <h3>Benefits</h3>
+            <ul>
+              <li><strong>Private:</strong> you compete only with yourself, with no feed or social pressure</li>
+              <li><strong>Visible:</strong> the LEDs give drivers a clear signal and give the runner more confidence in the dark</li>
+              <li><strong>Fun:</strong> colors warm up as you speed up, and flashes mark each mile, so the run feels a little like leveling up in a game</li>
+            </ul>
+
+            <h3>Who it's for</h3>
+            <p>Students and athletes who protect their exercise routine but often can't run in daylight. In winter, it gets dark early enough that after-school and after-work runners have to go out in the dark.</p>
+
+            <h3>Next steps</h3>
+            <ul>
+              <li>Slide-in pockets for the electronics, so they can be accessed for servicing and removed for washing</li>
+              <li>A speaker or beep that signals each mile</li>
+              <li>Cleaner circuit integration: all wires sewn in or on a smaller board</li>
+              <li>A pulse sensor for heart rate, read from the veins near the temples</li>
+              <li>Running statistics wireless data transmission to iPhone</li>
+            </ul>
+          </div>
+          <div class="shots">
+            <figure>
+              <div class="shot"><img src="images/impact-night.jpg" alt="Headband lit up during a night run"></div>
+              <figcaption>Profesh photo 1</figcaption>
+            </figure>
+            <figure>
+              <div class="shot"><img src="images/impact-stats.jpg" alt="Run stats scrolling across the LED display"></div>
+              <figcaption>Profesh photo 2</figcaption>
+            </figure>
+              <figure>
+              <div class="shot"><img src="images/impact-night.jpg" alt="Headband lit up during a night run"></div>
+              <figcaption>Profesh photo 3</figcaption>
+            </figure>
+            <figure>
+              <div class="shot"><img src="images/impact-stats.jpg" alt="Run stats scrolling across the LED display"></div>
+              <figcaption>Profesh photo 4</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; <span class="year">2026</span> Emma Huberty &nbsp;/&nbsp; <a href="index.html">All projects</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
