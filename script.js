@@ -10,3 +10,11 @@ if (heroVideo) {
     heroVideo.load();                      // resets to the poster (thumbnail)
   }, { once: true });
 }
+const sections = document.querySelectorAll('.project-section');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    entry.target.classList.toggle('is-active', entry.isIntersecting);
+  });
+}, { rootMargin: '-40% 0px -55% 0px' });  // active when a section crosses the middle of the screen
+
+sections.forEach((section) => observer.observe(section));
