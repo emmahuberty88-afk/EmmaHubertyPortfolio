@@ -119,71 +119,40 @@
           </div>
 
             <h3>Challenges and solutions</h3>
-            <p>Most of the build was problem solving across three areas: hardware, circuit reliability, and fit.</p>
+<p>The five biggest challenges I had across hardware, circuit reliability, and fit:</p>
 
-            <h3>Hardware and code</h3>
-            <dl class="fixes">
-              <div>
-                <dt>Ordered the wrong LED screen (it came with a plug) and the wrong battery size for the large matrix, so the matrix couldn't be tested on the small battery</dt>
-                <dd>Soldered and sewed conductive-thread connections so the large LEDs could be tested on a portable charger battery</dd>
-              </div>
-              <div>
-                <dt>Microcontroller stuck in bootloader mode and couldn't be reset without wiping the board</dt>
-                <dd>Replaced the board</dd>
-              </div>
-              <div>
-                <dt>GPS wouldn't work with the small test LED strip because not enough power came through the boost converter</dt>
-                <dd>Resolved, giving a working small LED and GPS system</dd>
-              </div>
-              <div>
-                <dt>GPS stopped working with the large LED matrix even though it had power and was sending data the microcontroller received</dt>
-                <dd>Found that GPS transmissions were blocked while the microcontroller was sending to the matrix, and coded the two to transmit at opposite intervals</dd>
-              </div>
-              <div>
-                <dt>No way to tell whether the GPS was working with the large LEDs</dt>
-                <dd>Added a "no GPS fix" mode that gives a visual signal on the LEDs</dd>
-              </div>
-              <div>
-                <dt>GPS can't get a fix indoors</dt>
-                <dd>Ran all animation and GPS testing outdoors</dd>
-              </div>
-              <div>
-                <dt>The flame animation needed several rounds of work, starting with it being rotated the wrong way</dt>
-                <dd>Iterated on its orientation and look across multiple versions</dd>
-              </div>
-            </dl>
-
-            <h3>Circuit reliability</h3>
-            <dl class="fixes">
-              <div>
-                <dt>Crossing conductive threads caused the LED matrix to glitch</dt>
-                <dd>Hot-glued loose threads and sewed threads onto separate fabric layers so they never touch</dd>
-              </div>
-              <div>
-                <dt>Soldered conductive-thread joints kept breaking</dt>
-                <dd>Encased every solder point in hot glue, which makes them permanent with no further access</dd>
-              </div>
-              <div>
-                <dt>With the microcontroller and electronics sewn into pockets, there is very little access after assembly</dt>
-                <dd>For the next version, build snug slide-in pockets closed with snaps or velcro</dd>
-              </div>
-            </dl>
-
-            <h3>Fit and comfort</h3>
-            <dl class="fixes">
-              <div>
-                <dt>The rigid LED panel didn't fit the first pocket, wasn't attached to the hat, and was hard to feed through the sewing machine</dt>
-                <dd>Pinned the LEDs inside the mesh fabric, sewed around the edges, and stripped the machine down to its smallest setup</dd>
-              </div>
-              <div>
-                <dt>The hat wouldn't stretch over a head with non-stretch electronics at the back and a rigid matrix at the front</dt>
-                <dd>Sewed a stretchy fabric panel into the one side with no conductive thread to widen the opening</dd>
-              </div>
-              <div>
-                <dt>Wires and solder points were uncomfortable against the skin</dt>
-                <dd>Layered fabric between the electronics and the head, measured for a snug fit, and hot-glued over all sharp points</dd>
-              </div>
-            </dl>
+<ul class="challenges">
+  <li>
+    <strong>GPS stopped working with the large LED matrix</strong>, even though it had power and was sending data the microcontroller received
+    <ul>
+      <li>Found that GPS transmissions were blocked while the microcontroller was sending to the matrix, and coded the two to transmit at opposite intervals</li>
+    </ul>
+  </li>
+  <li>
+    <strong>Microcontroller stuck in bootloader mode</strong> and couldn't be reset without wiping the board
+    <ul>
+      <li>Replaced the board</li>
+    </ul>
+  </li>
+  <li>
+    <strong>Crossing conductive threads made the LED matrix glitch</strong>
+    <ul>
+      <li>Hot-glued loose threads and sewed threads onto separate fabric layers so they never touch</li>
+    </ul>
+  </li>
+  <li>
+    <strong>Soldered conductive-thread joints kept breaking</strong>
+    <ul>
+      <li>Encased every solder point in hot glue, which makes them permanent with no further access</li>
+    </ul>
+  </li>
+  <li>
+    <strong>The hat wouldn't stretch over a head</strong> with non-stretch electronics at the back and a rigid matrix at the front
+    <ul>
+      <li>Sewed a stretchy fabric panel into the one side with no conductive thread to widen the opening</li>
+    </ul>
+  </li>
+</ul>
           </div>
         </div>
       </div>
