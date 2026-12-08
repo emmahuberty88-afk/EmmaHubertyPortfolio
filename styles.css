@@ -374,3 +374,20 @@ li:nth-child(3n)   .num { background: var(--ink); color: var(--bone); }
     animation: none;
   }
 }
+
+/* ============ PROJECT 2 HERO: SIDE BY SIDE, LANDSCAPE IMAGE ============
+   Paste at the bottom of styles.css (replaces the earlier hero-stacked.css
+   if you pasted it). Only affects sections with the class "hero--landscape".
+================================================ */
+.hero--landscape {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);  /* wider image column, text beside it */
+  gap: 3rem;
+  align-items: center;
+}
+.hero--landscape .hero-frame {
+  aspect-ratio: 4/3;            /* landscape. Try 4 / 3 for a taller frame */
+}
+
+@media (max-width: 820px) {
+  .hero--landscape { grid-template-columns: 1fr; gap: 2rem; }
+}
