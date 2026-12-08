@@ -252,3 +252,61 @@ li:nth-child(3n)   .num { background: var(--ink); color: var(--bone); }
   .section-label .section-title { margin: 0; }
   .masthead .wrap, .hero, .hero-text, .project-section .wrap { grid-template-columns: 1fr; gap: 2rem; }
 }
+
+/* ============ ADDITIONS FOR PROJECT 2 ============
+   Paste this at the bottom of styles.css (above or below the
+   media queries, either works). Uses the same palette and
+   hard-edge + offset-shadow look as the rest of the site.
+================================================ */
+
+/* Finished-site link button */
+.btn-link {
+  display: inline-block;
+  margin-top: 1.75rem;
+  padding: .75rem 1.25rem;
+  background: var(--flame);
+  color: var(--text);
+  border: var(--line);
+  box-shadow: 6px 6px 0 var(--ink);
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform .15s, box-shadow .15s, background .15s;
+}
+.btn-link:hover {
+  background: var(--teal);
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0 var(--ink);
+}
+.project-section .text .btn-link { margin-top: 0; }
+
+/* Persona cards */
+.personas {
+  display: grid;
+  gap: 2.25rem;
+  margin-top: 2.25rem;
+  padding-right: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  align-items: start;
+}
+.persona {
+  background: var(--bone);
+  border: var(--line);
+  box-shadow: var(--shadow);
+  padding: 1.5rem 1.5rem 1.25rem;
+}
+.persona:nth-child(odd)  { border-top: 12px solid var(--teal); }
+.persona:nth-child(even) { border-top: 12px solid var(--flame); }
+.persona h3 { margin: 0 0 1rem; font-weight: 800; text-transform: uppercase; line-height: 1.1; }
+.persona-tag {
+  display: block;
+  margin-top: .4rem;
+  font-size: .85rem;
+  font-weight: 500;
+  letter-spacing: .12em;
+}
+.persona p { margin: .6rem 0; font-size: 1.05rem; }
+.persona ul { margin: .4rem 0 .8rem; }
+
