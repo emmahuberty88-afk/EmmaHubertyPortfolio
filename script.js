@@ -18,3 +18,18 @@ const observer = new IntersectionObserver((entries) => {
 }, { rootMargin: '-40% 0px -55% 0px' });  // active when a section crosses the middle of the screen
 
 sections.forEach((section) => observer.observe(section));
+
+// intro animation code 
+// OPTIONAL: click the name to replay the landing. Paste at the bottom of script.js.
+const nameEl = document.querySelector('.masthead .name');
+if (nameEl) {
+  nameEl.style.cursor = 'pointer';
+  nameEl.addEventListener('click', () => {
+    const targets = document.querySelectorAll(
+      '.name span, .masthead .contact, .masthead .tagline, .masthead .portrait, .work'
+    );
+    targets.forEach((el) => { el.style.animation = 'none'; });
+    void nameEl.offsetWidth;                       // forces a reflow so the animation can restart
+    targets.forEach((el) => { el.style.animation = ''; });
+  });
+}
