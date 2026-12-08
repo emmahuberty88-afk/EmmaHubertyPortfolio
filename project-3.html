@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hungry Hungry Phone Number | Emma Huberty</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <nav class="topbar">
+    <div class="wrap">
+      <a class="name-sm" href="index.html">Emma Huberty</a>
+      <a class="back" href="index.html">&larr; All projects</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero hero--landscape wrap">
+      <figure class="hero-figure">
+        <div class="hero-frame">
+          <!-- Swap in your hero image (a screenshot or screen recording still): put the file in /images and update src -->
+          <img src="images/hippohero.png" alt="Hungry Hungry Phone Number: a hippo chasing colorful bouncing balls next to empty phone digit slots">
+        </div>
+        <figcaption>HTML &amp; CSS: Emma + Claude &nbsp;·&nbsp; JavaScript: Emma</figcaption>
+      </figure>
+
+      <div class="hero-text">
+        <h1 class="project-title"><span>Hungry</span><span>Hungry</span><span>Phone #</span></h1>
+        <p class="project-desc">A deliberately frustrating phone number input, built as a Hungry Hungry Hippos game. To enter each digit, you steer a hippo with the arrow keys and feed it exactly that many balls.</p>
+        <!-- LIVE SITE LINK -->
+        <a class="btn-link" href="https://emmahuberty88-afk.github.io/final/index.html" target="_blank" rel="noopener">Play it yourself <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </section>
+
+    <!-- REQUIREMENTS -->
+    <section class="project-section">
+      <div class="wrap">
+        <div class="section-label">
+          <span class="big">01</span>
+          <h2 class="section-title" style="font-size: 32px;">Requirements</h2>
+        </div>
+        <div>
+          <div class="text">
+            <p>The brief for this final project was to design the worst possible phone number input: one that's frustrating but not tedious, unexpected, and technically functional. It had to be built in HTML, CSS, and JavaScript, work at both a 400px and a 1200px screen width, and be published on GitHub Pages.</p>
+            <p>My idea was to turn entering a phone number into a game of Hungry Hungry Hippos. A digit isn't typed. It's eaten.</p>
+
+            <h3>How it works</h3>
+            <ol>
+              <li><strong>Press Start.</strong> A ball pit of multicolored balls starts bouncing around the play area.</li>
+              <li><strong>Steer the hippo with the arrow keys.</strong> A ball counts as eaten when it overlaps the hippo's mouth.</li>
+              <li><strong>Eat as many balls as the digit you want,</strong> from 0 to 9. Each eaten ball shows up in the hippo's belly as a purple outline.</li>
+              <li><strong>Watch the clock.</strong> About two seconds after the hippo eats a ball, it glides back to its home corner on its own, so you have to plan each trip. The count is additive, so you can send it out as many times as you need.</li>
+              <li><strong>Overshot? Hit Delete.</strong> It removes one ball at a time. With an empty belly, it steps back to the previous digit and lowers it by one.</li>
+              <li><strong>Hit Next (or Space) to lock in the digit</strong> and move to the next of ten slots. Next with no balls eaten enters a 0.</li>
+              <li><strong>After the tenth digit,</strong> the balls stop and change color, and a pop-up offers a replay.</li>
+            </ol>
+
+            <h3>Layout and look</h3>
+            <ul>
+              <li>Start sits at the top left. Next, the ten digit slots (grouped 3-3-4), and Delete sit at the top right. On mobile, Start centers on its own row and Next and Delete shrink to icon buttons.</li>
+              <li>Each digit slot gets a light periwinkle tile (a mix of the palette's purple and cream) with a gray baseline underneath.</li>
+              <li>The hippo is drawn in SVG in charcoal and periwinkle, with two versions: a side view on large screens that starts bottom left and faces the middle, and an overhead view on mobile that starts bottom middle and faces up.</li>
+              <li>Fonts: Bubblegum Pop Highlight for headings and buttons, Rival Sans for body text. Colors: charcoal, pink, periwinkle, cream, and teal.</li>
+              <li>Accessibility was part of the brief, so the page uses visible focus states, screen-reader labels on every digit, a live status message, and reduced-motion support.</li>
+            </ul>
+          </div>
+          <div class="shots">
+            <figure>
+              <div class="shot"><img src="images/hippo-sketch.jpg" alt="Early sketch of the hippo phone input layout"></div>
+              <figcaption>Early concept sketch</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="project-section">
+      <div class="wrap">
+        <div class="section-label">
+          <span class="big">02</span>
+          <h2 class="section-title">Process</h2>
+        </div>
+        <div>
+          <div class="text">
+            <h3>Part 1: HTML and CSS with Claude</h3>
+            <p>I used generative AI to build the front end in vanilla HTML and CSS, and asked it to leave detailed comments naming the IDs and classes I'd need later for JavaScript. I expected my prompt to be specific enough to get what I pictured on the first try. Instead, I learned how limited its graphics are in plain HTML and CSS. The hippo was the hard part: I had to describe its mouth and how its profile changes between screen sizes in detail, and reference images helped far more than words.</p>
+
+            <h3>Part 2: JavaScript, by hand</h3>
+            <p>I wrote all of the interaction myself. The balls started from the bouncing-balls exercise we'd done earlier in the course, and the rest I built on top of it. JavaScript talks to the CSS through custom properties: instead of moving elements directly, it updates variables like <code>--hippo-x</code> and <code>--ball-x</code>, and the CSS does the positioning.</p>
+
+            <div class="shots">
+              <figure>
+                <div class="shot"><img src="images/hippo-process-1.jpg" alt="The hippo and bouncing balls during testing"></div>
+                <figcaption>Testing the ball pit</figcaption>
+              </figure>
+              <figure>
+                <div class="shot"><img src="images/hippo-process-2.jpg" alt="Hippo mouth collision region"></div>
+                <figcaption>Hippo mouth collision zone</figcaption>
+              </figure>
+            </div>
+
+            <h3>Challenges and solutions</h3>
+            <ul class="challenges">
+              <li>
+                <strong>Every ball was its own div</strong> inside a larger container
+                <ul>
+                  <li>Wrote a Ball class that stores each div along with its position, speed, and whether it's been eaten, so every ball tracks itself</li>
+                </ul>
+              </li>
+              <li>
+                <strong>Detecting when a ball reaches the hippo's mouth</strong>
+                <ul>
+                  <li>Used <code>getBoundingClientRect()</code> on the ball and an invisible mouth box, and checked for overlap on every animation frame</li>
+                </ul>
+              </li>
+              <li>
+                <strong>Handling the arrow keys cleanly</strong>
+                <ul>
+                  <li>Used a switch statement to nudge the hippo 20px per key press, and blocked the default scrolling</li>
+                </ul>
+              </li>
+              <li>
+                <strong>Making the hippo return home on its own</strong>
+                <ul>
+                  <li>Used a timeout to reset the hippo's position, with a CSS class that adds a smooth glide only on the way back</li>
+                </ul>
+              </li>
+              <li>
+                <strong>Working from HTML and CSS I didn't write</strong>
+                <ul>
+                  <li>Leaned on the comments for IDs and classes, and kept variable and function names consistent, since mixing them up was my most common source of errors</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAKEAWAYS -->
+    <section class="project-section">
+      <div class="wrap">
+        <div class="section-label">
+          <span class="big">03</span>
+          <h2 class="section-title">Takeaways</h2>
+        </div>
+        <div>
+          <div class="pshots">
+            <figure>
+              <div class="shot"><img src="images/hippo-final-desktop.jpg" alt="Finished input on a large screen"></div>
+              <figcaption>Desktop (1200px)</figcaption>
+            </figure>
+            <figure>
+              <div class="shot"><img src="images/hippo-final-mobile.jpg" alt="Finished input on a small screen"></div>
+              <figcaption>Mobile (400px)</figcaption>
+            </figure>
+          </div>
+          <div class="text">
+            <p>The finished input works end to end: you can enter a full phone number, and it's frustrating in the intended way, with the hippo's return timer and arrow-key steering as the main sources of friction, without being tedious.</p>
+
+            <h3>What I learned</h3>
+            <ul>
+              <li><strong>AI is great for structure, weaker for graphics.</strong> Code scaffolding was fast. The hippo needed a lot of direction and reference images.</li>
+              <li><strong>JavaScript is harder on someone else's markup.</strong> Writing the HTML myself would have made it easier to remember what each ID was for.</li>
+              <li><strong>New tools:</strong> <code>getBoundingClientRect()</code> for collisions, switch statements for key handling, <code>requestAnimationFrame</code> for the game loop, and cloning an HTML template to add each eaten ball to the belly.</li>
+            </ul>
+
+            <h3>For the future</h3>
+                <p> It was an interesting exercise to identify user pain points and exploit them, but not push the user too far so they quit. The game had to feel possible but tedious. In the future, I plan to take the user insight I gained from this project and use it to create streamlined, user friendly designs.</p>
+               <p><a class="btn-link" href="https://emmahuberty88-afk.github.io/final/index.html" target="_blank" rel="noopener">Play it yourself <span aria-hidden="true">&rarr;</span></a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; <span class="year">2026</span> Emma Huberty &nbsp;/&nbsp; <a href="index.html">All projects</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
