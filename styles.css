@@ -1,12 +1,23 @@
 /* ============ PALETTE ============
    Taupe Grey      #68534D   lines, shadows, footer, dark number tiles
    Bone            #E4DCCD   page background, cards
-   Jungle Teal     #53917E   number tiles, section "02"
+   Jungle Teal     #53917E   number tiles, active section headings
    Tangerine Dream #F79D65   masthead + top bar backgrounds
    Tiger Flame     #F46036   accents: underlines, borders, bullets, hovers
    Deep Brown      #3B2E2A   body text (a darker shade of taupe for readability)
    Change any of these and the whole site updates.
+
+   CONTENTS
+   1. Variables + base
+   2. Home: masthead, project grid
+   3. Footer
+   4. Project pages: top bar, hero, sections, images
+   5. Components: buttons, personas
+   6. Intro animation
+   7. Responsive + reduced motion
 ================================ */
+
+/* ============ 1. VARIABLES + BASE ============ */
 :root {
   --taupe: #68534D;
   --bone: #E4DCCD;
@@ -20,6 +31,11 @@
   --line: 3px solid var(--ink);
   --shadow: 8px 8px 0 var(--ink);
   --checker: repeating-conic-gradient(color-mix(in srgb, var(--tangerine) 40%, var(--bone)) 0 25%, var(--bone) 0 50%) 0 0 / 40px 40px;
+
+  /* intro animation timing */
+  --drop-time: .85s;     /* how long the fall takes */
+  --impact-at: .72s;     /* when the shake starts (just before the fall ends) */
+  --shake-time: .9s;     /* how long things rattle */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -32,14 +48,6 @@ body {
   font-size: 1.125rem;
   line-height: 1.6;
 }
-.portrait {
-  width: 100%;
-  max-width: 420px;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  border: var(--line);
-  box-shadow: var(--shadow);
-}
 img { display: block; max-width: 100%; height: auto; }
 a { color: var(--text); text-decoration-color: var(--flame); text-decoration-thickness: 3px; text-underline-offset: 4px; }
 a:hover { background: var(--flame); text-decoration-color: var(--ink); }
@@ -47,11 +55,12 @@ a:hover { background: var(--flame); text-decoration-color: var(--ink); }
 
 .wrap { width: min(1160px, 100% - 3rem); margin-inline: auto; }
 
-/* ============ MASTHEAD (home) ============ */
+/* ============ 2. HOME ============ */
 .masthead {
   background: var(--tangerine);
   border-bottom: 6px solid var(--ink);
   padding: 2rem 0 3.5rem;
+  overflow-x: clip;   /* keeps the fall/shake from causing sideways scroll */
 }
 .masthead .wrap {
   display: grid;
@@ -80,8 +89,14 @@ a:hover { background: var(--flame); text-decoration-color: var(--ink); }
   padding-left: 1rem; border-left: 8px solid var(--flame);
   font-size: 1.3rem; font-weight: 500; line-height: 1.35;
 }
+.portrait {
+  width: 100%; max-width: 420px; aspect-ratio: 1 / 1;
+  justify-self: end;
+  object-fit: cover;
+  border: var(--line); box-shadow: var(--shadow);
+}
 
-/* the geometric composition: circle, quarter circle, triangle, square */
+/* geometric composition (only used if you swap the portrait back out) */
 .composition {
   display: grid; grid-template: 1fr 1fr / 1fr 1fr;
   width: 100%; max-width: 420px; aspect-ratio: 1;
@@ -95,7 +110,6 @@ a:hover { background: var(--flame); text-decoration-color: var(--ink); }
 .composition i:nth-child(3) { background: var(--teal); clip-path: polygon(0 100%, 100% 100%, 50% 0); }
 .composition i:nth-child(4) { background: radial-gradient(circle, var(--ink) 0 22%, var(--tangerine) 23%); }
 
-/* ============ SECTION HEADING ============ */
 .section-head { display: flex; align-items: center; gap: 1rem; margin: 0 0 2.5rem; }
 .section-title {
   margin: 0; font-weight: 800; text-transform: uppercase;
@@ -104,7 +118,6 @@ a:hover { background: var(--flame); text-decoration-color: var(--ink); }
 .divider { flex: 1; height: 6px; background: var(--ink); display: flex; align-items: center; }
 .divider span { width: 22px; height: 22px; background: var(--flame); border: var(--line); margin-left: auto; }
 
-/* ============ PROJECT GRID ============ */
 .work { padding: 4rem 0 6rem; }
 .grid {
   display: grid;
@@ -138,7 +151,7 @@ li:nth-child(3n)   .num { background: var(--ink); color: var(--bone); }
 .card h3 { margin: 0 0 .25rem; font-weight: 800; text-transform: uppercase; font-size: 1.5rem; line-height: 1.1; letter-spacing: -.01em; }
 .card p { margin: 0; font-size: 1.05rem; line-height: 1.45; }
 
-/* ============ FOOTER ============ */
+/* ============ 3. FOOTER ============ */
 .site-footer {
   background: var(--ink); color: var(--bone);
   padding: 2.5rem 0 2rem; font-size: .95rem;
@@ -149,117 +162,97 @@ li:nth-child(3n)   .num { background: var(--ink); color: var(--bone); }
 .site-footer a { color: var(--bone); text-decoration-color: var(--flame); }
 .site-footer a:hover { color: var(--text); }
 
-/* ============ PROJECT PAGE ============ */
+/* ============ 4. PROJECT PAGES ============ */
 .topbar { background: var(--tangerine); border-bottom: 6px solid var(--ink); padding: 1.1rem 0; }
 .topbar .wrap { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem 1.5rem; }
 .topbar .name-sm { font-weight: 800; font-size: 1.4rem; letter-spacing: -.01em; text-transform: uppercase; text-decoration: none; }
 .topbar .back { font-size: .95rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
 
-.hero { padding: 3rem 0 0; }
-.hero-frame {
-  border: var(--line); box-shadow: var(--shadow);
-  aspect-ratio: 16 / 8; background: var(--checker); overflow: hidden;
-  margin-right: 8px;
+/* --- hero: media on the left, title + description on the right --- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) 1fr;   /* portrait media (video) */
+  gap: 3.5rem;
+  align-items: center;                            /* use "start" to line up the tops */
+  padding: 3rem 0 4rem;
 }
-.hero-frame img { width: 100%; height: 100%; object-fit: cover; }
-.hero-text { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem; align-items: end; padding: 3.5rem 0 4rem; }
+.hero--landscape {                                /* add this class for landscape images */
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 3rem;
+}
 .hero-figure { margin: 0; }
 .hero-figure figcaption {
   margin-top: .9rem; font-size: .9rem; letter-spacing: .1em;
   text-transform: uppercase; font-weight: 500;
 }
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 420px) 1fr;  /* video column: up to 420px wide */
-  gap: 3.5rem;
-  align-items: center;      /* use "start" to line up the tops instead */
-  padding: 3rem 0 4rem;
-}
-
 .hero-frame {
-  aspect-ratio: 3 / 4;   /* was 9 / 16: same width, much shorter */
+  border: var(--line); box-shadow: var(--shadow);
+  aspect-ratio: 3 / 4; background: var(--checker); overflow: hidden;
+  margin-right: 8px;
 }
-
-.hero-frame video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;        /* fills the frame, so no brown bars */
-  display: block;
-}
+.hero--landscape .hero-frame { aspect-ratio: 4 / 3; }
+.hero-frame img,
+.hero-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }   /* cover = no brown bars */
+.hero-frame--contain { background: var(--bone); }          /* show the whole image, uncropped */
+.hero-frame--contain img { object-fit: contain; }
 
 .hero-text {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;   /* was "end", which pushed everything right */
-  text-align: left;
+  display: flex; flex-direction: column;
+  align-items: flex-start; text-align: left;
 }
-
 .project-title {
-  font-size: clamp(2.75rem, 6vw, 4.75rem);  /* a bit larger than before */
+  margin: 0; font-weight: 800; text-transform: uppercase;
+  font-size: clamp(2.75rem, 6vw, 4.75rem); line-height: .92; letter-spacing: -.03em;
 }
+.project-title span { display: block; line-height: 1; }
 .project-desc {
   margin: 0; padding-left: 1rem; border-left: 8px solid var(--flame);
   font-size: 1.25rem; line-height: 1.5;
 }
-.project-title span {
-  display: block;
-  line-height: 1;
-}
 
+/* --- numbered sections --- */
 .project-section { border-top: 6px solid var(--ink); padding: 3rem 0 4rem; }
 .project-section .wrap { display: grid; grid-template-columns: 240px 1fr; gap: 3rem; }
 .section-label { align-self: start; position: sticky; top: 1.5rem; }
 .section-label .big {
   display: block; font-weight: 800; font-size: 5.5rem; line-height: .9; letter-spacing: -.04em;
 }
+.section-label .section-title { margin-top: .5rem; font-size: 2rem; }   /* 2rem so "Requirements" fits the 240px column */
 .project-section .big,
-.project-section .section-title {
-  color: var(--text);
-  transition: color .25s;
-}
+.project-section .section-title { color: var(--text); transition: color .25s; }
 .project-section.is-active .big,
-.project-section.is-active .section-title {
-  color: var(--teal);
-}
-.section-label .section-title { margin-top: .5rem; }
+.project-section.is-active .section-title { color: var(--teal); }   /* toggled by script.js */
 .project-section .text { max-width: 60ch; }
 .project-section ul { padding-left: 1.2rem; }
 .project-section li::marker { color: var(--flame); font-weight: 800; }
-.shots { display: grid; gap: 2.25rem; margin-top: 2.25rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); padding-right: 8px; }
-.shots figure { margin: 0; }
-.shots .shot { border: var(--line); box-shadow: var(--shadow); aspect-ratio: 4 / 3; background: var(--checker); overflow: hidden; }
+.shots + .text,
+.pshots + .text { margin-top: 3rem; }
+
+/* --- image grids ---
+   .shots   = fixed 4:3 boxes, images cropped to fill
+   .pshots  = boxes follow each image's own height (good for tall phone screenshots)
+   .shots--fit = add to .shots to show sketches, renders and photos uncropped */
+.shots, .pshots {
+  display: grid; gap: 2.25rem; margin-top: 2.25rem; padding-right: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+.pshots { align-items: start; }
+.shots figure, .pshots figure { margin: 0; }
+.shot { border: var(--line); box-shadow: var(--shadow); background: var(--checker); overflow: hidden; }
+.shots .shot { aspect-ratio: 4 / 3; }
 .shots img { width: 100%; height: 100%; object-fit: cover; }
 .shots video { width: 100%; height: 100%; object-fit: contain; background: var(--ink); }
-.shots figcaption { margin-top: .9rem; font-size: .9rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 500; }
-
-.pshots { display: grid; gap: 2.25rem; margin-top: 2.25rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); padding-right: 8px; align-items: start; }
-.pshots figure { margin: 0; }
-.pshots .shot { border: var(--line); box-shadow: var(--shadow); background: var(--checker); overflow: hidden; }
-.pshots img { width: 100%; height: auto; display: block; }
-.pshots video { width: 100%; height: auto; display: block; background: var(--ink); }
-.pshots figcaption { margin-top: .9rem; font-size: .9rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 500; }
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .card { transition: none; }
-}
-@media (max-width: 820px) {
-  .masthead .wrap, .hero-text, .project-section .wrap { grid-template-columns: 1fr; gap: 2rem; }
-  .composition { justify-self: start; max-width: 260px; }
-  .name { font-size: clamp(3rem, 16vw, 6rem); }
-  .section-label { position: static; display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
-  .section-label .big { font-size: 3.5rem; }
-  .section-label .section-title { margin: 0; }
-  .masthead .wrap, .hero, .hero-text, .project-section .wrap { grid-template-columns: 1fr; gap: 2rem; }
+.pshots img,
+.pshots video { display: block; width: 100%; height: auto; }
+.pshots video { background: var(--ink); }
+.shots--fit .shot { aspect-ratio: auto; display: grid; place-items: center; padding: .5rem; background: color-mix(in srgb, var(--bone) 45%, white); }
+.shots--fit img { width: auto; height: auto; max-width: 100%; max-height: 560px; object-fit: contain; }
+.shots figcaption, .pshots figcaption {
+  margin-top: .9rem; font-size: .9rem; letter-spacing: .1em;
+  text-transform: uppercase; font-weight: 500;
 }
 
-/* ============ ADDITIONS FOR PROJECT 2 ============
-   Paste this at the bottom of styles.css (above or below the
-   media queries, either works). Uses the same palette and
-   hard-edge + offset-shadow look as the rest of the site.
-================================================ */
-
-/* Finished-site link button */
+/* ============ 5. COMPONENTS ============ */
 .btn-link {
   display: inline-block;
   margin-top: 1.75rem;
@@ -268,63 +261,29 @@ li:nth-child(3n)   .num { background: var(--ink); color: var(--bone); }
   color: var(--text);
   border: var(--line);
   box-shadow: 6px 6px 0 var(--ink);
-  font-weight: 800;
-  font-size: 1rem;
-  letter-spacing: .12em;
-  text-transform: uppercase;
+  font-weight: 800; font-size: 1rem;
+  letter-spacing: .12em; text-transform: uppercase;
   text-decoration: none;
   transition: transform .15s, box-shadow .15s, background .15s;
 }
-.btn-link:hover {
-  background: var(--teal);
-  transform: translate(-3px, -3px);
-  box-shadow: 9px 9px 0 var(--ink);
-}
+.btn-link:hover { background: var(--teal); transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--ink); }
 .project-section .text .btn-link { margin-top: 0; }
 
-/* Persona cards */
 .personas {
-  display: grid;
-  gap: 2.25rem;
-  margin-top: 2.25rem;
-  padding-right: 8px;
+  display: grid; gap: 2.25rem; margin-top: 2.25rem; padding-right: 8px;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   align-items: start;
 }
-.persona {
-  background: var(--bone);
-  border: var(--line);
-  box-shadow: var(--shadow);
-  padding: 1.5rem 1.5rem 1.25rem;
-}
+.persona { background: var(--bone); border: var(--line); box-shadow: var(--shadow); padding: 1.5rem 1.5rem 1.25rem; }
 .persona:nth-child(odd)  { border-top: 12px solid var(--teal); }
 .persona:nth-child(even) { border-top: 12px solid var(--flame); }
 .persona h3 { margin: 0 0 1rem; font-weight: 800; text-transform: uppercase; line-height: 1.1; }
-.persona-tag {
-  display: block;
-  margin-top: .4rem;
-  font-size: .85rem;
-  font-weight: 500;
-  letter-spacing: .12em;
-}
+.persona-tag { display: block; margin-top: .4rem; font-size: .85rem; font-weight: 500; letter-spacing: .12em; }
 .persona p { margin: .6rem 0; font-size: 1.05rem; }
 .persona ul { margin: .4rem 0 .8rem; }
 
-/* ============ INTRO: NAME DROPS IN + IMPACT SHAKE ============
-   Paste at the bottom of styles.css. Pure CSS, no JS needed.
-   Tweak the timing in the variables below.
-================================================ */
-:root {
-  --drop-time: .85s;     /* how long the fall takes */
-  --impact-at: .72s;     /* when the shake starts (just before the fall ends) */
-  --shake-time: .9s;     /* how long things rattle */
-}
-
-.masthead { overflow-x: clip; }   /* keeps the fall/shake from causing sideways scroll */
-
-/* the name falls from above the screen */
+/* ============ 6. INTRO ANIMATION: name drops in + impact shake ============ */
 .name span {
-  display: block;
   position: relative;
   z-index: 2;
   transform-origin: 50% 100%;
@@ -341,7 +300,6 @@ li:nth-child(3n)   .num { background: var(--ink); color: var(--bone); }
   100% { transform: translateY(0) rotate(var(--tilt, 0deg)) scale(1, 1); }
 }
 
-/* everything else rattles when it lands */
 .masthead .contact,
 .masthead .tagline,
 .masthead .portrait,
@@ -369,25 +327,22 @@ li:nth-child(3n)   .num { background: var(--ink); color: var(--bone); }
   82% { transform: translate(-1px, -1px); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .name span, .masthead .contact, .masthead .tagline, .masthead .portrait, .work {
-    animation: none;
-  }
-}
-
-/* ============ PROJECT 2 HERO: SIDE BY SIDE, LANDSCAPE IMAGE ============
-   Paste at the bottom of styles.css (replaces the earlier hero-stacked.css
-   if you pasted it). Only affects sections with the class "hero--landscape".
-================================================ */
-.hero--landscape {
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);  /* wider image column, text beside it */
-  gap: 3rem;
-  align-items: center;
-}
-.hero--landscape .hero-frame {
-  aspect-ratio: 4/3;            /* landscape. Try 4 / 3 for a taller frame */
-}
-
+/* ============ 7. RESPONSIVE + REDUCED MOTION ============ */
 @media (max-width: 820px) {
-  .hero--landscape { grid-template-columns: 1fr; gap: 2rem; }
+  .masthead .wrap,
+  .hero,
+  .hero--landscape,
+  .project-section .wrap { grid-template-columns: 1fr; gap: 2rem; }
+  .composition { justify-self: start; max-width: 260px; }
+  .portrait { justify-self: start; }
+  .name { font-size: clamp(3rem, 16vw, 6rem); }
+  .section-label { position: static; display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+  .section-label .big { font-size: 3.5rem; }
+  .section-label .section-title { margin: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .card { transition: none; }
+  .name span, .masthead .contact, .masthead .tagline, .masthead .portrait, .work { animation: none; }
 }
