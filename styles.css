@@ -36,6 +36,8 @@
   --drop-time: .85s;     /* how long the fall takes */
   --impact-at: .72s;     /* when the shake starts (just before the fall ends) */
   --shake-time: .9s;     /* how long things rattle */
+
+   --hero-max-h: 480px; 
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -195,6 +197,20 @@ li:nth-child(3n)   .num { background: var(--ink); color: var(--bone); }
 .hero-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }   /* cover = no brown bars */
 .hero-frame--contain { background: var(--bone); }          /* show the whole image, uncropped */
 .hero-frame--contain img { object-fit: contain; }
+
+.hero-frame--contain,
+.hero--landscape .hero-frame--contain {
+  width: fit-content;
+  max-width: calc(100% - 8px);
+  aspect-ratio: auto;
+  background: var(--bone);
+}
+.hero-frame--contain img {
+  width: auto; height: auto;
+  max-width: 100%;
+  max-height: var(--hero-max-h);
+  object-fit: contain;
+}
 
 .hero-text {
   display: flex; flex-direction: column;

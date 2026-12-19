@@ -43,7 +43,9 @@
     { sel: '.masthead .portrait',  push: 0.5,  maxMove: 240, spin: 0.25, maxSpin: 7,  k: 0.07, damp: 0.84,
       tip: true, tipSpeed: 9, charge: 7 },
     { sel: '.section-title',       push: 0.8,  maxMove: 200, spin: 0.6,  maxSpin: 14, k: 0.10, damp: 0.80, fit: true },
-    { sel: '.card',                push: 0.35, maxMove: 50,  spin: 0.15, maxSpin: 4,  k: 0.12, damp: 0.78 }
+    { sel: '.card',                push: 0.35, maxMove: 50,  spin: 0.15, maxSpin: 4,  k: 0.12, damp: 0.78 },    /* ---- project pages ---- */
+    { sel: '.section-label .big',  push: 0.8,  maxMove: 160, spin: 0.6,  maxSpin: 14, k: 0.10, damp: 0.80, fit: true },
+    { sel: '.btn-link',            push: 0.35, maxMove: 50,  spin: 0.15, maxSpin: 4,  k: 0.12, damp: 0.78 }
   ];
 
   /* ------------------------------------------------------------------
