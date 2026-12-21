@@ -37,7 +37,8 @@
   --impact-at: .72s;     /* when the shake starts (just before the fall ends) */
   --shake-time: .9s;     /* how long things rattle */
 
-   --hero-max-h: 480px; 
+  /* tallest a fitted hero image can be (about the height of the old landscape block) */
+  --hero-max-h: 480px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -91,12 +92,42 @@ a:hover { background: var(--flame); text-decoration-color: var(--ink); }
   padding-left: 1rem; border-left: 8px solid var(--flame);
   font-size: 1.3rem; font-weight: 500; line-height: 1.35;
 }
+.portrait-wrap { position: relative; z-index: 5; width: 100%; max-width: 420px; justify-self: end; }
 .portrait {
-  width: 100%; max-width: 420px; aspect-ratio: 1 / 1;
-  justify-self: end;
+  display: block; width: 100%; aspect-ratio: 1 / 1;
   object-fit: cover;
   border: var(--line); box-shadow: var(--shadow);
 }
+
+/* --- "About me" speech cloud: pops up when you hover (or tap / focus) the portrait ---
+   The cloud outline is the SVG below, so its colors are written in directly:
+   fill #F4EFE6 (light bone), stroke #68534D (taupe). Edit them inside the url(...) if you change the palette. */
+.speech {
+  position: absolute; top: calc(100% + 30px); right: 0;
+  width: min(560px, calc(100vw - 3rem));
+  padding: 8.5% 10%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 290' preserveAspectRatio='none'%3E%3Cpath d='M39 37.5A34.43 34.43 0 0 1 107.86 37.5A34.43 34.43 0 0 1 176.71 37.5A34.43 34.43 0 0 1 245.57 37.5A34.43 34.43 0 0 1 314.43 37.5A34.43 34.43 0 0 1 383.29 37.5A34.43 34.43 0 0 1 452.14 37.5A34.43 34.43 0 0 1 521 37.5A35.83 35.83 0 0 1 521 109.17A35.83 35.83 0 0 1 521 180.83A35.83 35.83 0 0 1 521 252.5A34.43 34.43 0 0 1 452.14 252.5A34.43 34.43 0 0 1 383.29 252.5A34.43 34.43 0 0 1 314.43 252.5A34.43 34.43 0 0 1 245.57 252.5A34.43 34.43 0 0 1 176.71 252.5A34.43 34.43 0 0 1 107.86 252.5A34.43 34.43 0 0 1 39 252.5A35.83 35.83 0 0 1 39 180.83A35.83 35.83 0 0 1 39 109.17A35.83 35.83 0 0 1 39 37.5Z' fill='%23F4EFE6' stroke='%2368534D' stroke-width='3' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  filter: drop-shadow(8px 8px 0 var(--ink));
+  color: var(--text);
+  opacity: 0; visibility: hidden;
+  transform: scale(.55) rotate(-3deg); transform-origin: 85% 0;
+  transition: opacity .18s .3s, transform .18s .3s, visibility 0s .5s;   /* small delay so a slip of the mouse doesn't close it */
+}
+.speech::before {             /* invisible bridge so the cloud stays open while the mouse travels to it */
+  content: ""; position: absolute; left: 0; right: 0; top: -34px; height: 34px;
+}
+.portrait-wrap:hover .speech,
+.portrait-wrap:focus-within .speech {
+  opacity: 1; visibility: visible; transform: none;
+  transition: opacity .15s, transform .4s cubic-bezier(.34, 1.56, .64, 1), visibility 0s;
+}
+.speech p { margin: 0; font-size: 1.02rem; font-weight: 500; line-height: 1.42; }
+.speech strong { font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+.speech-dots i {              /* the little thought bubbles leading up to the photo */
+  position: absolute; display: block; border: 2px solid var(--ink); border-radius: 50%; background: #F4EFE6;
+}
+.speech-dots i:nth-child(1) { width: 15px; height: 15px; top: -21px; right: 18%; }
+.speech-dots i:nth-child(2) { width: 9px;  height: 9px;  top: -31px; right: 21%; }
 
 /* geometric composition (only used if you swap the portrait back out) */
 .composition {
@@ -195,13 +226,12 @@ li:nth-child(3n)   .num { background: var(--ink); color: var(--bone); }
 .hero--landscape .hero-frame { aspect-ratio: 4 / 3; }
 .hero-frame img,
 .hero-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }   /* cover = no brown bars */
-.hero-frame--contain { background: var(--bone); }          /* show the whole image, uncropped */
-.hero-frame--contain img { object-fit: contain; }
-
+/* Fit the frame to the image: no cropping, no empty bars. The height is capped
+   (--hero-max-h) so the image carries only slightly more weight than the title block. */
 .hero-frame--contain,
 .hero--landscape .hero-frame--contain {
   width: fit-content;
-  max-width: calc(100% - 8px);
+  max-width: calc(100% - 8px);      /* 8px = room for the offset shadow */
   aspect-ratio: auto;
   background: var(--bone);
 }
@@ -350,7 +380,10 @@ li:nth-child(3n)   .num { background: var(--ink); color: var(--bone); }
   .hero--landscape,
   .project-section .wrap { grid-template-columns: 1fr; gap: 2rem; }
   .composition { justify-self: start; max-width: 260px; }
-  .portrait { justify-self: start; }
+  .portrait-wrap { justify-self: start; }
+  .speech { right: auto; left: 0; transform-origin: 15% 0; }
+  .speech-dots i:nth-child(1) { right: auto; left: 18%; }
+  .speech-dots i:nth-child(2) { right: auto; left: 15%; }
   .name { font-size: clamp(3rem, 16vw, 6rem); }
   .section-label { position: static; display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
   .section-label .big { font-size: 3.5rem; }
@@ -360,5 +393,6 @@ li:nth-child(3n)   .num { background: var(--ink); color: var(--bone); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .card { transition: none; }
+  .speech { transform: none; transition: opacity .01s; }
   .name span, .masthead .contact, .masthead .tagline, .masthead .portrait, .work { animation: none; }
 }

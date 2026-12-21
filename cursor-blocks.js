@@ -36,14 +36,18 @@
   //   fit      shrink block-level text to its real width so hits feel accurate
   //   tip      the element can be knocked right over onto its side
   //   charge   hits needed to supercharge and explode (leave out = can't explode)
+  //   zap      hits needed for a blue lightning outline (no explosion, no tint)
+  //   soft     scales how hard hits kick it (1 = normal, 0.3 = gentle wobble)
   var BLOCKS = [
     { sel: '.masthead .name span', push: 1.1,  maxMove: 280, spin: 0.9,  maxSpin: 30, k: 0.10, damp: 0.80, fit: true, charge: 9 },
     { sel: '.masthead .contact',   push: 0.9,  maxMove: 220, spin: 0.7,  maxSpin: 22, k: 0.10, damp: 0.80, fit: true },
     { sel: '.masthead .tagline',   push: 0.9,  maxMove: 240, spin: 0.7,  maxSpin: 20, k: 0.10, damp: 0.80, fit: true },
-    { sel: '.masthead .portrait',  push: 0.5,  maxMove: 240, spin: 0.25, maxSpin: 7,  k: 0.07, damp: 0.84,
-      tip: true, tipSpeed: 9, charge: 7 },
+    { sel: '.masthead .portrait',  push: 0.15, maxMove: 12,  spin: 0.1,  maxSpin: 2.5, k: 0.10, damp: 0.74,
+      soft: 0.3, zap: 8 },
     { sel: '.section-title',       push: 0.8,  maxMove: 200, spin: 0.6,  maxSpin: 14, k: 0.10, damp: 0.80, fit: true },
-    { sel: '.card',                push: 0.35, maxMove: 50,  spin: 0.15, maxSpin: 4,  k: 0.12, damp: 0.78 },    /* ---- project pages ---- */
+    { sel: '.card',                push: 0.35, maxMove: 50,  spin: 0.15, maxSpin: 4,  k: 0.12, damp: 0.78 },
+
+    /* ---- project pages ---- */
     { sel: '.section-label .big',  push: 0.8,  maxMove: 160, spin: 0.6,  maxSpin: 14, k: 0.10, damp: 0.80, fit: true },
     { sel: '.btn-link',            push: 0.35, maxMove: 50,  spin: 0.15, maxSpin: 4,  k: 0.12, damp: 0.78 }
   ];
@@ -113,11 +117,11 @@
     return pts;
   }
 
-  function addBolt(x0, y0, x1, y1, life, width) {
+  function addBolt(x0, y0, x1, y1, life, width, blue) {
     if (bolts.length > 90) bolts.shift();
     var dx = x1 - x0, dy = y1 - y0;
     var len = Math.sqrt(dx * dx + dy * dy);
-    bolts.push({ pts: makeBolt(x0, y0, x1, y1, len * 0.28), life: life, max: life, w: width });
+    bolts.push({ pts: makeBolt(x0, y0, x1, y1, len * 0.28), life: life, max: life, w: width, blue: !!blue });
   }
 
   function spawn(x, y, vx, vy, size, decay, teal) {
@@ -191,10 +195,10 @@
       ctx.beginPath();
       ctx.moveTo(bo.pts[0][0], bo.pts[0][1]);
       for (var j = 1; j < bo.pts.length; j++) ctx.lineTo(bo.pts[j][0], bo.pts[j][1]);
-      ctx.strokeStyle = 'rgba(80,230,215,' + (0.4 * a).toFixed(3) + ')';
+      ctx.strokeStyle = (bo.blue ? 'rgba(60,160,255,' : 'rgba(80,230,215,') + (0.4 * a).toFixed(3) + ')';
       ctx.lineWidth = 5 * bo.w;
       ctx.stroke();
-      ctx.strokeStyle = 'rgba(235,255,252,' + a.toFixed(3) + ')';
+      ctx.strokeStyle = (bo.blue ? 'rgba(225,240,255,' : 'rgba(235,255,252,') + a.toFixed(3) + ')';
       ctx.lineWidth = 1.6 * bo.w;
       ctx.stroke();
     }
@@ -245,8 +249,31 @@
     });
   });
 
+  // Zap look (portrait): the outline turns electric blue and glows. The image itself is untouched.
+  function applyZap(b) {
+    var cs = getComputedStyle(b.el);
+    if (!b.zapBase) {
+      var m = cs.borderTopColor.match(/[\d.]+/g) || [104, 83, 77];
+      b.zapBase = { rgb: [+m[0], +m[1], +m[2]], shadow: cs.boxShadow === 'none' ? '' : cs.boxShadow };
+    }
+    var level = clamp(b.charge / b.cfg.zap, 0, 1);
+    var flick = (level > 0.55 && Math.random() < (level - 0.35) * 0.6) ? rand(0.3, 1) : 0;
+    var target = flick ? [215, 238, 255] : [60, 170, 255];
+    var t = Math.min(1, level * 1.5);
+    var base = b.zapBase.rgb;
+    b.el.style.borderColor = 'rgb(' +
+      Math.round(base[0] + (target[0] - base[0]) * t) + ',' +
+      Math.round(base[1] + (target[1] - base[1]) * t) + ',' +
+      Math.round(base[2] + (target[2] - base[2]) * t) + ')';
+    var glow = 6 + 22 * level + flick * 18;
+    var glowShadow = '0 0 ' + glow.toFixed(1) + 'px ' + (1 + 2 * level).toFixed(1) + 'px rgba(60,170,255,' + (0.3 + 0.55 * level).toFixed(2) + ')';
+    b.el.style.boxShadow = (b.zapBase.shadow ? b.zapBase.shadow + ', ' : '') + glowShadow;
+    b.fxOn = true;
+  }
+
   // Supercharge look: light teal tint + glow, with lightning-style flicker.
   function applyFx(b) {
+    if (b.cfg.zap) { applyZap(b); return; }
     var level = clamp(b.charge / b.cfg.charge, 0, 1);
     var a = Math.pow(level, 1.15);
     var flick = (level > 0.6 && Math.random() < (level - 0.5) * 0.6) ? rand(0.25, 0.7) * level : 0;
@@ -277,6 +304,7 @@
     if (b.fxOn) {
       b.el.style.filter = '';
       if (!b.isImg) b.el.style.color = '';
+      if (b.cfg.zap) { b.el.style.borderColor = ''; b.el.style.boxShadow = ''; }
       b.fxOn = false;
     }
     b.jx = b.jy = b.jr = 0;
@@ -331,8 +359,9 @@
     else { x = r.left; y = rand(r.top, r.bottom); ang = Math.PI; }
     ang += rand(-0.7, 0.7);
     var len = rand(18, 48) * (0.6 + level);
-    addBolt(x, y, x + Math.cos(ang) * len, y + Math.sin(ang) * len, rand(4, 8), 1);
-    if (level > 0.6 && Math.random() < 0.35) {
+    var blue = !!b.cfg.zap;
+    addBolt(x, y, x + Math.cos(ang) * len, y + Math.sin(ang) * len, rand(4, 8), 1, blue);
+    if (!blue && level > 0.6 && Math.random() < 0.35) {
       addBolt(x, y, rand(r.left, r.right), rand(r.top, r.bottom), 5, 0.8);   // zaps across the element
     }
   }
@@ -474,8 +503,8 @@
       // Charged: shake, crackle, and slowly leak away if you stop hitting it.
       if (b.charge > 0) {
         if (now - b.lastHit > 1400) b.charge = Math.max(0, b.charge - CHARGE_LEAK / 60 * dt);
-        var level = clamp(b.charge / c.charge, 0, 1);
-        var amp = level > 0.4 ? (level - 0.4) * 6 : 0;
+        var level = clamp(b.charge / (c.charge || c.zap), 0, 1);
+        var amp = (!c.zap && level > 0.4) ? (level - 0.4) * 6 : 0;
         b.jx = rand(-amp, amp); b.jy = rand(-amp, amp); b.jr = rand(-amp, amp) * 0.4;
         if (level > 0.35 && Math.random() < (level - 0.25) * 0.55 * dt) arc(b, level);
         if (level > 0.8 && Math.random() < 0.3 * dt) arc(b, level);
@@ -517,8 +546,9 @@
     var push = b.tipped ? c.push * 0.5 : c.push;
     b.tx = clamp(b.tx + nx * s * push, -c.maxMove, c.maxMove);
     b.ty = clamp(b.ty + ny * s * push, -c.maxMove, c.maxMove);
-    b.vx += nx * s * 0.4;
-    b.vy += ny * s * 0.4;
+    var imp = c.soft || 1;
+    b.vx += nx * s * 0.4 * imp;
+    b.vy += ny * s * 0.4 * imp;
 
     if (c.tip && !b.tipped && s >= c.tipSpeed) {
       // Knocked right over onto its side, toward whichever way keeps it on screen.
@@ -534,11 +564,11 @@
     } else if (!b.tipped) {
       b.tr = clamp(b.tr + torque * s * c.spin, -c.maxSpin, c.maxSpin);
     }
-    b.vr += torque * s * 0.25;
+    b.vr += torque * s * 0.25 * imp;
 
     b.ax = Math.abs(nx);
     b.ay = Math.abs(ny);
-    b.vq += 0.03 + s * 0.004;       // squash on impact, springs back with a wobble
+    b.vq += (0.03 + s * 0.004) * imp;       // squash on impact, springs back with a wobble
 
     b.lastHit = now;
     if (!b.awake) { b.awake = true; b.el.style.willChange = 'translate, rotate, scale, filter'; }
@@ -547,6 +577,8 @@
     if (c.charge) {
       b.charge += 0.5 + Math.min(s / 30, 1) * 0.7;
       if (b.charge >= c.charge) explode(b, rect);
+    } else if (c.zap) {
+      b.charge = Math.min(c.zap, b.charge + 0.5 + Math.min(s / 30, 1) * 0.7);   // builds up, never explodes
     }
     return true;
   }
@@ -571,6 +603,7 @@
   var mx = 0, my = 0, px = 0, py = 0;
   var active = false;
   var overLink = false;
+  var overSpeech = false;                       // pointer is on the about-me cloud
   var rot = 0, pulse = 0, linkScale = 0;
   var half = CURSOR_SIZE / 2;
 
@@ -587,6 +620,7 @@
 
   document.addEventListener('pointerover', function (e) {
     overLink = !!(e.target.closest && e.target.closest('a, button'));
+    overSpeech = !!(e.target.closest && e.target.closest('.speech'));
   }, { passive: true });
 
   document.documentElement.addEventListener('mouseleave', function () {
@@ -628,7 +662,7 @@
       var sp = Math.sqrt(vx * vx + vy * vy);
       if (sp > 0) {
         layTrail(px, py, mx, my, sp, vx, vy);
-        collide(px, py, mx, my, vx, vy, sp, t);
+        if (!overSpeech) collide(px, py, mx, my, vx, vy, sp, t);
       }
       px = mx; py = my;
 
