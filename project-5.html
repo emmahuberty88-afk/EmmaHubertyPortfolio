@@ -11,6 +11,22 @@
 </head>
 <body>
 
+  <!-- the lightning bolt used by every problem -> solution row (defined once, reused) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="zap-bolt" viewBox="0 0 120 48">
+      <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 27 L15 22 L23 29 L35 20 L45 28 L57 19 L67 27 L79 21 L89 26 L99 24"/>
+        <path d="M35 20 L39 11 L36 4"/>
+        <path d="M57 19 L62 10 L69 7"/>
+        <path d="M45 28 L43 37 L48 43"/>
+        <path d="M67 27 L69 36 L65 42"/>
+        <path d="M79 21 L83 12"/>
+        <path d="M23 29 L20 37"/>
+      </g>
+      <path d="M96 14 L118 24 L96 34 L101 24 Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
   <nav class="topbar">
     <div class="wrap">
       <a class="name-sm" href="index.html">Emma Huberty</a>
@@ -33,6 +49,27 @@
       </div>
     </section>
 
+    <!-- QUICK FACTS: edit these five boxes for each project -->
+    <section class="wrap">
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Designer + builder</dd></div>
+        <div><dt>Team</dt><dd>Solo (friends helped assemble and paint)</dd></div>
+        <div><dt>Timeline</dt><dd>Spring 2026 final project <!-- EDIT: add how many weeks --></dd></div>
+        <div><dt>Tools</dt><dd><ul>
+  <li>Fusion (CAD)</li>
+  <li>Adobe (documentation)</li>
+  <li>Rhino and laser cutter</li>
+  <li>Plywood, wood glue and shop tools</li>
+</ul></dd></div>
+        <div><dt>Skills</dt><dd><ul>
+  <li>CAD modeling</li>
+  <li>Woodworking</li>
+  <li>Digital fabrication</li>
+  <li>Technical documentation</li>
+</ul></dd></div>
+      </dl>
+    </section>
+
     <section class="project-section">
       <div class="wrap">
         <div class="section-label">
@@ -41,8 +78,10 @@
         </div>
         <div>
 <div class="text">
+<p class="eyebrow">The need</p>
+<h3>A house of five people with nowhere to put their shoes</h3>
 <p>I'm living with four housemates next year and our house doesn't have much furniture. I wanted to make something actually useful, and a shoe rack was the idea everyone agreed on. The challenge was making it feel like mine and not just another rack.</p>
-<h3>Function</h3>
+<h4>It had to work</h4>
 <ul>
   <li>Shelves fit at least three types of shoes, by height and width</li>
   <li>Each shelf holds at least five pairs</li>
@@ -50,7 +89,7 @@
   <li>Doesn't block the doorway or walkway</li>
   <li>Doesn't scratch the floor when moved</li>
 </ul>
-<h3>Appearance</h3>
+<h4>And it couldn't look cheap</h4>
 <ul>
   <li>Screws show only minimally</li>
   <li>Color matches the interior</li>
@@ -60,8 +99,8 @@
 </ul>
 </div>
 <div class="shots shots--fit">
-  <figure><div class="shot"><img src="images/shoerack/Asset 14.png" alt="Project brainstorm list"></div><figcaption>Project brainstorm</figcaption></figure>
-  <figure><div class="shot"><img src="images/shoerack/Asset 12.png" alt="Shoe rack inspiration board"></div><figcaption>Inspiration board</figcaption></figure>
+  <figure><div class="shot"><img src="images/shoerack/Asset 14.png" alt="Project brainstorm list"></div><figcaption>The brainstorm that started it</figcaption></figure>
+  <figure><div class="shot"><img src="images/shoerack/Asset 12.png" alt="Shoe rack inspiration board"></div><figcaption>The inspiration board</figcaption></figure>
 </div>
         </div>
       </div>
@@ -74,89 +113,90 @@
           <h2 class="section-title">Process</h2>
         </div>
         <div>
+<div class="text">
+<p class="eyebrow">The concept</p>
+<h3>Honeycomb sides that slide in and out</h3>
+<p>After weeks of idea lists and a mood board, I kept coming back to furniture for the house. I brainstormed with a classmate and landed on a rack with dividers for different shoes and honeycomb tile panels on the sides. Sliding panels would let me swap the sides and keep the pattern separate from the structure.</p>
+</div>
 <div class="shots shots--fit">
-  <figure><div class="shot"><img src="images/shoerack/Asset 4.png" alt="Design ideation sketches"></div><figcaption>Side panel and layout ideation</figcaption></figure>
+  <figure><div class="shot"><img src="images/shoerack/Asset 4.png" alt="Design ideation sketches"></div><figcaption>Side panel and layout ideas</figcaption></figure>
   <figure><div class="shot"><img src="images/shoerack/Asset 13.png" alt="Sliding panel sketches"></div><figcaption>Sliding side panels and inner design ideas</figcaption></figure>
-  <figure><div class="shot"><img src="images/shoerack/sticky1.png" alt="Shoe rack dimensioned sketches"></div><figcaption>Measuring the space</figcaption></figure>
-  <figure><div class="shot"><img src="images/shoerack/sticky2.png" alt="Measurements of the space"></div><figcaption>Floor plan of the entry</figcaption></figure>
+  <figure><div class="shot"><img src="images/shoerack/sticky1.png" alt="Measurements of the space"></div><figcaption>Measuring the space it had to fit</figcaption></figure>
+  <figure><div class="shot"><img src="images/shoerack/sticky2.png" alt="Floor plan sketch of the space"></div><figcaption>The floor plan of the entry</figcaption></figure>
 </div>
 <div class="text">
-<h3>Design decisions</h3>
-<ul class="challenges">
-  <li>
-    <strong>Fasteners: I didn't want visible screws, and my first plan was pocket holes</strong>
-    <ul>
-      <li>Screwed the shelves in from the side and hid the screw holes behind the sliding side panels, so pocket holes weren't needed</li>
-    </ul>
-  </li>
-  <li>
-    <strong>Plywood sheets came in large sizes at around $20 each, and almost none of my inspiration racks had backs</strong>
-    <ul>
-      <li>Left out the back panel, which saved about $25</li>
-    </ul>
-  </li>
-  <li>
-    <strong>Imperfect joints show up on a flat face</strong>
-    <ul>
-      <li>Planned small intentional gaps and chamfers so imperfections fall into a shadow line</li>
-    </ul>
-  </li>
-  <li>
-    <strong>Clearance for the sliding panels</strong>
-    <ul>
-      <li>Sized the slots slightly larger than the plywood's real thickness, and planned to sand the panels to slide</li>
-    </ul>
-  </li>
-</ul>
+<p class="eyebrow">Design decisions</p>
+<h3>Four choices that kept it clean and cheap</h3>
+</div>
+<div class="cs">
+  <div class="cs-row">
+    <p class="cs-problem"><span class="cs-tag">Problem</span>I didn't want visible screws, and my first plan was pocket holes.</p>
+    <span class="cs-arrow" aria-hidden="true"><svg viewBox="0 0 120 48"><use href="#zap-bolt"/></svg></span>
+    <p class="cs-solution"><span class="cs-tag">Solution</span>I screwed the shelves in from the side and hid the screw holes behind the sliding side panels, so pocket holes weren't needed.</p>
+  </div>
+  <div class="cs-row">
+    <p class="cs-problem"><span class="cs-tag">Problem</span>Plywood sheets came in large sizes at around $20 each, and almost none of my inspiration racks had backs.</p>
+    <span class="cs-arrow" aria-hidden="true"><svg viewBox="0 0 120 48"><use href="#zap-bolt"/></svg></span>
+    <p class="cs-solution"><span class="cs-tag">Solution</span>I left out the back panel, which saved about $25.</p>
+  </div>
+  <div class="cs-row">
+    <p class="cs-problem"><span class="cs-tag">Problem</span>Imperfect joints show up on a flat face.</p>
+    <span class="cs-arrow" aria-hidden="true"><svg viewBox="0 0 120 48"><use href="#zap-bolt"/></svg></span>
+    <p class="cs-solution"><span class="cs-tag">Solution</span>I planned small intentional gaps and chamfers so imperfections fall into a shadow line.</p>
+  </div>
+  <div class="cs-row">
+    <p class="cs-problem"><span class="cs-tag">Problem</span>The sliding panels needed clearance.</p>
+    <span class="cs-arrow" aria-hidden="true"><svg viewBox="0 0 120 48"><use href="#zap-bolt"/></svg></span>
+    <p class="cs-solution"><span class="cs-tag">Solution</span>I sized the slots slightly larger than the plywood's real thickness, and planned to sand the panels to slide.</p>
+  </div>
+</div>
+<div class="text">
+<p class="eyebrow">The model</p>
+<h3>Rebuilt from scratch with real measurements</h3>
 </div>
 <div class="shots shots--fit">
-  <figure><div class="shot"><img src="images/shoerack/Asset 7.png" alt="Shelving unit with side panel slots"></div><figcaption>Shelving unit with slots for the side panels</figcaption></figure>
-  <figure><div class="shot"><img src="images/shoerack/Asset 1.png" alt="Exploded side panel"></div><figcaption>Exploded side panel: backing, frames and slider</figcaption></figure>
-  <figure><div class="shot"><img src="images/shoerack/Asset 3.png" alt="Back of the slot mechanism"></div><figcaption>Back of the slot mechanism</figcaption></figure>
-  <figure><div class="shot"><img src="images/shoerack/Asset 2.png" alt="Front of the slot mechanism"></div><figcaption>Front of the slot mechanism</figcaption></figure>
-  <figure><div class="shot"><img src="images/shoerack/frontdim.png" alt="Dimensioned front orthographic view"></div><figcaption>Front view with dimensions</figcaption></figure>
-  <figure><div class="shot"><img src="images/shoerack/sidepanneldim.png" alt="Dimensioned side orthographic view"></div><figcaption>Side panel with dimensions</figcaption></figure>
+  <figure><div class="shot"><img src="images/shoerack/Asset 7.png" alt="Shelving unit with side panel slots"></div><figcaption>The shelving unit, with slots for the side panels</figcaption></figure>
+  <figure><div class="shot"><img src="images/shoerack/Asset 1.png" alt="Exploded side panel"></div><figcaption>The side panel, exploded: backing, frames and slider</figcaption></figure>
+  <figure><div class="shot"><img src="images/shoerack/Asset 3.png" alt="Back of the slot mechanism"></div><figcaption>The back of the slot mechanism</figcaption></figure>
+  <figure><div class="shot"><img src="images/shoerack/Asset 2.png" alt="Front of the slot mechanism"></div><figcaption>The front of the slot mechanism</figcaption></figure>
+  <figure><div class="shot"><img src="images/shoerack/frontdim.png" alt="Dimensioned front orthographic view"></div><figcaption>The front view, with dimensions</figcaption></figure>
+  <figure><div class="shot"><img src="images/shoerack/sidepanneldim.png" alt="Dimensioned side orthographic view"></div><figcaption>The side panel, with dimensions</figcaption></figure>
 </div>
 <div class="text">
-  <h3>Challenges</h3>
-<ul class="challenges">
-  <li>
-    <strong>The panel cutouts in the first CAD model wouldn't cut, and adding dimensions to it was harder than starting over</strong>
-    <ul>
-      <li>Rebuilt the model from scratch using real measurements</li>
-    </ul>
-  </li>
-  <li>
-    <strong>My first fastener plan needed pocket screws I didn't have</strong>
-    <ul>
-      <li>Switched to side-screwing the shelves and hiding the holes behind the panels</li>
-    </ul>
-  </li>
-  <li>
-    <strong>The laser's hatch engraving filled the wrong sections of the file</strong>
-    <ul>
-      <li>Drew a rectangle around the hatch area so it became one enclosed shape, which fixed it</li>
-    </ul>
-  </li>
-  <li>
-    <strong>Each side panel was too big for the laser bed</strong>
-    <ul>
-      <li>Cut each panel into four sections, engraved them, and glued them back together</li>
-    </ul>
-  </li>
-  <li>
-    <strong>About half the lumber was warped, so some shelves sit at slightly different angles and the side panels stuck in their slots</strong>
-    <ul>
-      <li>Sanded nearly every piece. A few small gaps remain</li>
-    </ul>
-  </li>
-  <li>
-    <strong>Staining would not have dried before I had to move the unit</strong>
-    <ul>
-      <li>Left staining for after the course, and painted the engraved hexagons white</li>
-    </ul>
-  </li>
-</ul>
+<p class="eyebrow">Plot twists</p>
+<h3>Six things that fought back between the model and the finished rack</h3>
+</div>
+<div class="cs">
+  <div class="cs-row">
+    <p class="cs-problem"><span class="cs-tag">Problem</span>The panel cutouts in the first CAD model wouldn't cut, and adding dimensions to it was harder than starting over.</p>
+    <span class="cs-arrow" aria-hidden="true"><svg viewBox="0 0 120 48"><use href="#zap-bolt"/></svg></span>
+    <p class="cs-solution"><span class="cs-tag">Solution</span>I rebuilt the model from scratch using real measurements.</p>
+  </div>
+  <div class="cs-row">
+    <p class="cs-problem"><span class="cs-tag">Problem</span>My first fastener plan needed pocket screws I didn't have.</p>
+    <span class="cs-arrow" aria-hidden="true"><svg viewBox="0 0 120 48"><use href="#zap-bolt"/></svg></span>
+    <p class="cs-solution"><span class="cs-tag">Solution</span>I switched to side-screwing the shelves and hiding the holes behind the panels.</p>
+  </div>
+  <div class="cs-row">
+    <p class="cs-problem"><span class="cs-tag">Problem</span>The laser's hatch engraving filled the wrong sections of the file.</p>
+    <span class="cs-arrow" aria-hidden="true"><svg viewBox="0 0 120 48"><use href="#zap-bolt"/></svg></span>
+    <p class="cs-solution"><span class="cs-tag">Solution</span>I drew a rectangle around the hatch area so it became one enclosed shape, which fixed it.</p>
+  </div>
+  <div class="cs-row">
+    <p class="cs-problem"><span class="cs-tag">Problem</span>Each side panel was too big for the laser bed.</p>
+    <span class="cs-arrow" aria-hidden="true"><svg viewBox="0 0 120 48"><use href="#zap-bolt"/></svg></span>
+    <p class="cs-solution"><span class="cs-tag">Solution</span>I cut each panel into four sections, engraved them, and glued them back together.</p>
+  </div>
+  <div class="cs-row">
+    <p class="cs-problem"><span class="cs-tag">Problem</span>About half the lumber was warped, so some shelves sit at slightly different angles and the side panels stuck in their slots.</p>
+    <span class="cs-arrow" aria-hidden="true"><svg viewBox="0 0 120 48"><use href="#zap-bolt"/></svg></span>
+    <p class="cs-solution"><span class="cs-tag">Solution</span>I sanded nearly every piece. A few small gaps remain.</p>
+  </div>
+  <div class="cs-row">
+    <p class="cs-problem"><span class="cs-tag">Problem</span>Staining would not have dried before I had to move the unit.</p>
+    <span class="cs-arrow" aria-hidden="true"><svg viewBox="0 0 120 48"><use href="#zap-bolt"/></svg></span>
+    <p class="cs-solution"><span class="cs-tag">Solution</span>I left staining for after the course, and painted the engraved hexagons white.</p>
+  </div>
 </div>
         </div>
       </div>
@@ -170,10 +210,17 @@
         </div>
         <div>
 <div class="text">
-<div class="shots shots--fit">
-  <figure><div class="shot"><img src="images/shoerack/cadhero.png" alt="Render of the rack with its honeycomb panel"></div><figcaption>Final render</figcaption></figure>
+<p class="eyebrow">The result</p>
+<h3>A rack that matches the model, with sides you can swap</h3>
+<p>The finished rack closely matches the CAD model. Its plywood frames fit, the shelves hold, and the sliding side panels give the piece a modular, personal detail that a store-bought rack wouldn't have. Because the sides are reversible, one face can show the engraved honeycomb while the other works as a chalkboard.</p>
 </div>
-<h3>What I'd do differently</h3>
+<div class="shots shots--fit">
+  <figure><div class="shot"><img src="images/shoerack/cadhero.png" alt="Render of the rack with its honeycomb panel"></div><figcaption>The final render</figcaption></figure>
+</div>
+          <!-- ADD YOUR FINISHED-RACK PHOTO: copy the figure above, point it at your photo, and delete the render if you like (keep it to one photo here) -->
+<div class="text">
+<p class="eyebrow">What I'd do differently</p>
+<h3>Stain first, check the wood, and size the panels smaller</h3>
 <ul>
   <li>Sand and stain every piece before assembly, then glue it together</li>
   <li>Measure the slot framing against the shelving unit, and make the panel that goes in slightly smaller</li>
@@ -181,8 +228,6 @@
   <li>Skip the sliding mechanism if reversible sides aren't needed, and glue the frame normally</li>
 </ul>
 </div>
-          <!-- ADD YOUR FINISHED-RACK PHOTO: save it as images/rack-final-1.jpg, then copy this figure into the .shots div above:
-               <figure><div class="shot"><img src="images/rack-final-1.jpg" alt="The finished shoe rack"></div><figcaption>The finished rack</figcaption></figure> -->
         </div>
       </div>
     </section>
@@ -196,5 +241,6 @@
   </footer>
 
   <script src="script.js" defer></script>
+  <script src="cursor-blocks.js" defer></script>
 </body>
 </html>

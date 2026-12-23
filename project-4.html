@@ -11,6 +11,22 @@
 </head>
 <body>
 
+  <!-- the lightning bolt used by every problem -> solution row (defined once, reused) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="zap-bolt" viewBox="0 0 120 48">
+      <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 27 L15 22 L23 29 L35 20 L45 28 L57 19 L67 27 L79 21 L89 26 L99 24"/>
+        <path d="M35 20 L39 11 L36 4"/>
+        <path d="M57 19 L62 10 L69 7"/>
+        <path d="M45 28 L43 37 L48 43"/>
+        <path d="M67 27 L69 36 L65 42"/>
+        <path d="M79 21 L83 12"/>
+        <path d="M23 29 L20 37"/>
+      </g>
+      <path d="M96 14 L118 24 L96 34 L101 24 Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
   <nav class="topbar">
     <div class="wrap">
       <a class="name-sm" href="index.html">Emma Huberty</a>
@@ -33,6 +49,28 @@
       </div>
     </section>
 
+    <!-- QUICK FACTS: edit these five boxes for each project -->
+    <section class="wrap">
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Designer + fabricator</dd></div>
+        <div><dt>Team</dt><dd>Solo</dd></div>
+        <div><dt>Timeline</dt><dd>Spring 2026 assignment <!-- EDIT: add how many weeks --></dd></div>
+        <div><dt>Tools</dt><dd><ul>
+  <li>CAD modeling</li>
+  <li>Rhino (laser prep)</li>
+  <li>Laser cutter</li>
+  <li>Cardboard prototyping</li>
+  <li>Acrylic and paint</li>
+</ul></dd></div>
+        <div><dt>Skills</dt><dd><ul>
+  <li>Digital fabrication</li>
+  <li>Slot joinery and tolerancing</li>
+  <li>Prototyping</li>
+  <li>CAD</li>
+</ul></dd></div>
+      </dl>
+    </section>
+
     <section class="project-section">
       <div class="wrap">
         <div class="section-label">
@@ -41,7 +79,9 @@
         </div>
         <div>
 <div class="text">
-<h3>Design goals</h3>
+<p class="eyebrow">The goal</p>
+<h3>A lamp that is also a crest</h3>
+<p>The lamp had to work as an object as well as a light: a recognizable crest on the front, built from flat sheets that interlock, and sized to sit around a bulb on a base.</p>
 <ul>
   <li>Built entirely from laser-cut flat sheets joined with slots</li>
   <li>Slots fit tightly enough that the pieces hold without wobbling</li>
@@ -51,7 +91,7 @@
 </ul>
 </div>
 <div class="shots shots--fit">
-  <figure><div class="shot"><img src="images/lampsketches.png" alt="Acrylic lamp sketches"></div><figcaption>Early sketches: crest lamp and jellyfish lamp</figcaption></figure>
+  <figure><div class="shot"><img src="images/lampsketches.png" alt="Acrylic lamp sketches"></div><figcaption>Early sketches: a crest lamp and a jellyfish lamp</figcaption></figure>
 </div>
         </div>
       </div>
@@ -65,72 +105,81 @@
         </div>
         <div>
 <div class="text">
-<h3>Concept</h3>
+<p class="eyebrow">The concept</p>
+<h3>Two sketches, one dead end: the jellyfish lost</h3>
 <p>I sketched two directions. The first was a lamp built from the Barcelona crest, with options for layered and glued pieces, one painted clear sheet, or more pieces that lock together. The second was a jellyfish lamp with drooping sides and holes for dangling parts. After a week of fighting the jellyfish model, I switched to the crest.</p>
-<h3>Prototyping</h3>
+</div>
+<div class="text">
+<p class="eyebrow">The prototypes</p>
+<h3>Three tries in cardboard to get the slots right</h3>
 <p>I built three prototypes to work out how the slots should work before cutting any acrylic.</p>
 </div>
 <div class="shots shots--fit">
-  <figure><div class="shot"><img src="images/lamp17.png" alt="Hand-cut cardboard prototype"></div><figcaption>Prototype 1: hand-cut from a cardboard cake box to test slot construction</figcaption></figure>
-  <figure><div class="shot"><img src="images/lamp15.png" alt="First laser-cut cardboard prototype"></div><figcaption>Prototype 2: first laser cut. Cardboard too small; slots and inner circle needed to shrink</figcaption></figure>
-  <figure><div class="shot"><img src="images/lamp16.png" alt="Second laser-cut cardboard prototype"></div><figcaption>Prototype 3: slots now too small for thicker cardboard, but the structure held</figcaption></figure>
+  <figure><div class="shot"><img src="images/lamp17.png" alt="Hand-cut cardboard prototype"></div><figcaption>Try one: cut by hand from a cake box, no measuring</figcaption></figure>
+  <figure><div class="shot"><img src="images/lamp15.png" alt="First laser-cut cardboard prototype"></div><figcaption>Try two: the cardboard was too small, so the slots and inner circle had to shrink</figcaption></figure>
+  <figure><div class="shot"><img src="images/lamp16.png" alt="Second laser-cut cardboard prototype"></div><figcaption>Try three: the slots were now too snug, but the structure held</figcaption></figure>
 </div>
 <div class="text">
-<h3>CAD and layout</h3>
+<p class="eyebrow">From 3D to flat</p>
+<h3>A stack of crest-shaped layers that lock into each other</h3>
 <p>The final model is a stack of crest-shaped layers that slot into each other, with an inner disk and a base that holds the bulb. I exported flat DXF sketches of each part for the laser cutter.</p>
 </div>
 <div class="shots shots--fit">
-  <figure><div class="shot"><img src="images/lampfront.png" alt="CAD render of the lamp"></div><figcaption>CAD model</figcaption></figure>
-  <figure><div class="shot"><img src="images/explodedlamp.png" alt="Exploded view of the lamp parts"></div><figcaption>Exploded view: layers, disk and base</figcaption></figure>
+  <figure><div class="shot"><img src="images/lampfront.png" alt="CAD render of the lamp"></div><figcaption>The CAD model</figcaption></figure>
+  <figure><div class="shot"><img src="images/explodedlamp.png" alt="Exploded view of the lamp parts"></div><figcaption>Exploded: layers, disk and base</figcaption></figure>
 </div>
 <div class="text">
-<h3>Cutting, fitting and finishing</h3>
-<p>Cutting the final acrylic took about six hours across several rounds, mostly spent on slot tolerances. I painted the crest on the outer layer, leaving the protective film on so the red light would not overpower the colors.</p>
-<h3>Challenges and solutions</h3>
-<ul class="challenges">
-  <li>
-    <strong>The CAD export tried to cut every body in the model, which made a mess in Rhino</strong>
-    <ul>
-      <li>Learned to export a DXF from a sketch of just one portion of the model</li>
-    </ul>
-  </li>
-  <li>
-    <strong>Slots in the prototype were too big and the pieces wobbled</strong>
-    <ul>
-      <li>Reduced the slot tolerance from 0.05 to 0.02</li>
-    </ul>
-  </li>
-  <li>
-    <strong>The inner disk was too big to sit right under the bulb</strong>
-    <ul>
-      <li>Made the inner circle smaller</li>
-    </ul>
-  </li>
-  <li>
-    <strong>The acrylic did not fit slots sized from the cardboard test</strong>
-    <ul>
-      <li>Opened the slots slightly beyond the 0.127 test size. Testing a scrap corner of acrylic first would have caught this</li>
-    </ul>
-  </li>
-  <li>
-    <strong>The three acrylic colors were slightly different widths</strong>
-    <ul>
-      <li>Re-cut the final pieces several times, tuning the slots until each color fit</li>
-    </ul>
-  </li>
-  <li>
-    <strong>Lines from the 3D model kept showing up in the DXF sketch, so some parts cut larger than intended, like the disk's inner circle</strong>
-    <ul>
-      <li>Added a layer of cardboard under the disk so it stays up on the lamp</li>
-    </ul>
-  </li>
-  <li>
-    <strong>Harsh red light shone through the painted crest</strong>
-    <ul>
-      <li>Kept the peelable film on the outer layer while painting, which softens the light</li>
-    </ul>
-  </li>
-</ul>
+<p class="eyebrow">Cutting acrylic</p>
+<h3>Six hours of cutting, mostly spent tuning slots</h3>
+<p>Cutting the final acrylic took about six hours across several rounds. I painted the crest on the outer layer, leaving the protective film on so the red light would not overpower the colors.</p>
+</div>
+<div class="text">
+<p class="eyebrow">Plot twists</p>
+<h3>Seven things that fought back</h3>
+</div>
+<div class="cs">
+  <div class="cs-row">
+    <p class="cs-problem"><span class="cs-tag">Problem</span>The CAD export tried to cut every body in the model, which made a mess in Rhino.</p>
+    <span class="cs-arrow" aria-hidden="true"><svg viewBox="0 0 120 48"><use href="#zap-bolt"/></svg></span>
+    <p class="cs-solution"><span class="cs-tag">Solution</span>I learned to export a DXF from a sketch of just one portion of the model.</p>
+  </div>
+  <div class="cs-row">
+    <p class="cs-problem"><span class="cs-tag">Problem</span>Slots in the prototype were too big and the pieces wobbled.</p>
+    <span class="cs-arrow" aria-hidden="true"><svg viewBox="0 0 120 48"><use href="#zap-bolt"/></svg></span>
+    <p class="cs-solution"><span class="cs-tag">Solution</span>I reduced the slot tolerance from 0.05 to 0.02.</p>
+  </div>
+  <div class="cs-row">
+    <p class="cs-problem"><span class="cs-tag">Problem</span>The inner disk was too big to sit right under the bulb.</p>
+    <span class="cs-arrow" aria-hidden="true"><svg viewBox="0 0 120 48"><use href="#zap-bolt"/></svg></span>
+    <p class="cs-solution"><span class="cs-tag">Solution</span>I made the inner circle smaller.</p>
+  </div>
+  <div class="cs-row">
+    <p class="cs-problem"><span class="cs-tag">Problem</span>The acrylic did not fit slots sized from the cardboard test.</p>
+    <span class="cs-arrow" aria-hidden="true"><svg viewBox="0 0 120 48"><use href="#zap-bolt"/></svg></span>
+    <p class="cs-solution"><span class="cs-tag">Solution</span>I opened the slots slightly beyond the 0.127 test size. Testing a scrap corner of acrylic first would have caught this.</p>
+  </div>
+  <div class="cs-row">
+    <p class="cs-problem"><span class="cs-tag">Problem</span>The three acrylic colors were slightly different widths.</p>
+    <span class="cs-arrow" aria-hidden="true"><svg viewBox="0 0 120 48"><use href="#zap-bolt"/></svg></span>
+    <p class="cs-solution"><span class="cs-tag">Solution</span>I re-cut the final pieces several times, tuning the slots until each color fit.</p>
+  </div>
+  <div class="cs-row">
+    <p class="cs-problem"><span class="cs-tag">Problem</span>Lines from the 3D model kept showing up in the DXF sketch, so some parts cut larger than intended, like the disk's inner circle.</p>
+    <span class="cs-arrow" aria-hidden="true"><svg viewBox="0 0 120 48"><use href="#zap-bolt"/></svg></span>
+    <p class="cs-solution"><span class="cs-tag">Solution</span>I added a layer of cardboard under the disk so it stays up on the lamp.</p>
+  </div>
+  <div class="cs-row">
+    <p class="cs-problem"><span class="cs-tag">Problem</span>Harsh red light shone through the painted crest.</p>
+    <span class="cs-arrow" aria-hidden="true"><svg viewBox="0 0 120 48"><use href="#zap-bolt"/></svg></span>
+    <p class="cs-solution"><span class="cs-tag">Solution</span>I kept the peelable film on the outer layer while painting, which softens the light.</p>
+  </div>
+</div>
+<div class="text">
+<p class="eyebrow">First light</p>
+<h3>All the pieces, lit for the first time</h3>
+</div>
+<div class="shots shots--fit">
+  <figure><div class="shot"><img src="images/lampfinal1.png" alt="The finished lamp lit up"></div><figcaption>The finished lamp, lit from above</figcaption></figure>
 </div>
         </div>
       </div>
@@ -144,18 +193,28 @@
         </div>
         <div>
 <div class="text">
+<p class="eyebrow">The result</p>
+<h3>A lamp that glows red and amber, and holds together without wobbling</h3>
 <p>The finished lamp glows red and amber through the layered acrylic. The crest reads clearly from the front, and the stacked slotted layers give it depth from the side. It was a good lesson in how precisely a slot-together design has to be tuned to its material.</p>
-<h3>What I learned</h3>
+</div>
+<div class="text">
+<p class="eyebrow">What I learned</p>
+<h3>Cardboard catches most mistakes, and clean files prevent the rest</h3>
 <ul>
-  <li>Test slot sizes on a scrap of the actual material before committing to a full cut</li>
-  <li>Measure each color of acrylic, because thickness can vary between sheets</li>
   <li>Export DXFs from clean sketches so stray 3D lines don't end up in the cut</li>
   <li>Cardboard prototypes are a cheap way to catch most sizing mistakes</li>
 </ul>
 </div>
+<div class="text">
+<p class="eyebrow">What I'd do differently</p>
+<h3>Test on scrap, and measure every color</h3>
+<ul>
+  <li>Test slot sizes on a scrap of the actual material before committing to a full cut</li>
+  <li>Measure each color of acrylic, because thickness can vary between sheets</li>
+</ul>
+</div>
 <div class="shots shots--fit">
-  <figure><div class="shot"><img src="images/lampfinal1.png" alt="Lamp from above, lit"></div><figcaption>Lit, from above</figcaption></figure>
-  <figure><div class="shot"><img src="images/lampfinal2.png" alt="Lamp from the side, lit"></div><figcaption>Layers from the side</figcaption></figure>
+  <figure><div class="shot"><img src="images/lampfinal2.png" alt="The finished lamp from the side"></div><figcaption>The stacked layers from the side</figcaption></figure>
 </div>
         </div>
       </div>

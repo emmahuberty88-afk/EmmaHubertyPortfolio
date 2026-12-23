@@ -1,9 +1,11 @@
 /*
   script.js: loaded on every page.
-  (cursor-blocks.js is separate and only loaded on the home page.)
+  (cursor-blocks.js is separate; it adds the orange cursor and the knock-around effects.)
 */
 (function () {
   'use strict';
+
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // 1. Footer year: fills any element with class "year"
   document.querySelectorAll('.year').forEach(function (el) {
@@ -32,7 +34,23 @@
     sections.forEach(function (section) { section.classList.add('is-active'); });
   }
 
-  // 4. Home page: click the name to replay the landing animation
+  // 4. Challenge -> solution rows: each row plays its reveal (problem, lightning arrow, solution)
+  //    the first time it scrolls into view. Without JS or with "reduce motion", everything just shows.
+  var rows = document.querySelectorAll('.cs-row');
+  if (rows.length && 'IntersectionObserver' in window && !reduceMotion) {
+    document.documentElement.classList.add('reveal-ready');
+    var rowObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          rowObserver.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -15% 0px', threshold: 0.2 });
+    rows.forEach(function (row) { rowObserver.observe(row); });
+  }
+
+  // 5. Home page: click the name to replay the landing animation
   var nameEl = document.querySelector('.masthead .name');
   if (nameEl) {
     var targets = document.querySelectorAll(

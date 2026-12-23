@@ -11,6 +11,22 @@
 </head>
 <body>
 
+  <!-- the lightning bolt used by every problem -> solution row (defined once, reused) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="zap-bolt" viewBox="0 0 120 48">
+      <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 27 L15 22 L23 29 L35 20 L45 28 L57 19 L67 27 L79 21 L89 26 L99 24"/>
+        <path d="M35 20 L39 11 L36 4"/>
+        <path d="M57 19 L62 10 L69 7"/>
+        <path d="M45 28 L43 37 L48 43"/>
+        <path d="M67 27 L69 36 L65 42"/>
+        <path d="M79 21 L83 12"/>
+        <path d="M23 29 L20 37"/>
+      </g>
+      <path d="M96 14 L118 24 L96 34 L101 24 Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
   <nav class="topbar">
     <div class="wrap">
       <a class="name-sm" href="index.html">Emma Huberty</a>
@@ -22,7 +38,6 @@
     <section class="hero hero--landscape wrap">
       <figure class="hero-figure">
         <div class="hero-frame">
-          <!-- Swap in your hero image: put the file in /images and update src -->
           <img src="images/textherodark.png" alt="Text Syllabus redesign: a handmade, pastel, game-world syllabus site">
         </div>
         <figcaption>Night Mode &nbsp;·&nbsp; Course: ATLAS 2300 Text &nbsp;·&nbsp; Instructor: Rick Griffith &nbsp;·&nbsp; Design &amp; build: Emma</figcaption>
@@ -31,56 +46,77 @@
       <div class="hero-text">
         <h1 class="project-title"><span>Text</span><span>Syllabus</span><span>Redesign</span></h1>
         <p class="project-desc">An interactive, one-page syllabus for a typography course. Each section opens as its own pop-up "patch" in a handmade, game-world layout, so students can find what they need in a click instead of scrolling through pages.</p>
-        <!-- FINISHED WEBSITE LINK -->
         <a class="btn-link" href="https://emmahuberty88-afk.github.io/TextSyllabus/" target="_blank" rel="noopener">View the finished site <span aria-hidden="true">&rarr;</span></a>
       </div>
     </section>
 
-    <!-- REQUIREMENTS -->
+    <!-- QUICK FACTS: edit these five boxes for each project -->
+    <section class="wrap">
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Designer + front-end developer</dd></div>
+        <div><dt>Team</dt><dd>Solo, graded by the course instructor</dd></div>
+        <div><dt>Timeline</dt><dd>ATLAS 2300 course project <!-- EDIT: add how many weeks --></dd></div>
+        <div><dt>Tools</dt><dd><ul>
+  <li>Figma</li>
+  <li>HTML, CSS and JavaScript</li>
+  <li>GitHub Pages</li>
+  <li>Handmade paper textures</li>
+</ul></dd></div>
+        <div><dt>Skills</dt><dd><ul>
+  <li>Information design</li>
+  <li>Typography</li>
+  <li>User personas</li>
+  <li>Front-end development</li>
+</ul></dd></div>
+      </dl>
+    </section>
+
     <section class="project-section">
       <div class="wrap">
         <div class="section-label">
           <span class="big">01</span>
-          <h2 class="section-title" style="font-size: 32px;">Requirements</h2>
+          <h2 class="section-title">Requirements</h2>
         </div>
         <div>
-          <div class="text">
-            <p>The assignment was to redesign the syllabus for ATLAS 2300 Text, a typography class in CU Boulder's Creative Technology and Design program. It would be graded by the instructor, Rick Griffith, and would also work as a real syllabus for the course. That meant it had to meet his grading standards and capture the feel of the class: project-based, multimedia-friendly, and built around making things by hand.</p>
-
-            <h3>What worked in the original</h3>
-            <ul>
-              <li><strong>The typeface:</strong> clean and easy to read, Futura-like, and it somehow already feels like CTD</li>
-              <li><strong>The grading page:</strong> icons make the breakdown easy to scan</li>
-              <li><strong>The calendar and timeline:</strong> dates, modules, and assignments line up cleanly</li>
-              <li><strong>The length:</strong> six pages total, which is hard to do well</li>
-            </ul>
-
-            <h3>What didn't</h3>
-            <ul>
-              <li><strong>Vague assignment briefs:</strong> not specific enough to act on</li>
-              <li><strong>Cluttered page headers:</strong> too much happening at the top of every page</li>
-              <li><strong>Repeated major assignments:</strong> each was covered twice with little new detail, when each could simply be clearer</li>
-            </ul>
-
-            <h3>Goals for the redesign</h3>
-            <ul>
-              <li>One page that can live on the Canvas homepage, with no hunting through pages</li>
-              <li>Clear, specific assignment information</li>
-              <li>A more professional look, with a tips and tricks section for students</li>
-              <li>Weird and unlike a typical syllabus, but fully functional as one</li>
-            </ul>
-          </div>
-          <div class="shots">
-            <figure>
-              <div class="shot"><img src="images/ogsyllabus.png" alt="The original Text syllabus"></div>
-              <figcaption>The original syllabus</figcaption>
-            </figure>
-          </div>
+<div class="text">
+<p class="eyebrow">The assignment</p>
+<h3>Redesign a syllabus for the person who grades it</h3>
+<p>The assignment was to redesign the syllabus for ATLAS 2300 Text, a typography class in CU Boulder's Creative Technology and Design program. It would be graded by the instructor, Rick Griffith, and would also work as a real syllabus for the course. That meant it had to meet his grading standards and capture the feel of the class: project-based, multimedia-friendly, and built around making things by hand.</p>
+</div>
+<div class="text">
+<p class="eyebrow">The audit</p>
+<h3>The original had good bones and a few real problems</h3>
+<h4>What worked</h4>
+<ul>
+  <li><strong>The typeface:</strong> clean and easy to read, Futura-like, and it somehow already feels like CTD</li>
+  <li><strong>The grading page:</strong> icons make the breakdown easy to scan</li>
+  <li><strong>The calendar and timeline:</strong> dates, modules, and assignments line up cleanly</li>
+  <li><strong>The length:</strong> six pages total, which is hard to do well</li>
+</ul>
+<h4>What didn't</h4>
+<ul>
+  <li><strong>Vague assignment briefs:</strong> not specific enough to act on</li>
+  <li><strong>Cluttered page headers:</strong> too much happening at the top of every page</li>
+  <li><strong>Repeated major assignments:</strong> each was covered twice with little new detail, when each could simply be clearer</li>
+</ul>
+</div>
+<div class="shots shots--fit">
+  <figure><div class="shot"><img src="images/ogsyllabus.png" alt="The original Text syllabus"></div><figcaption>The original syllabus, before the redesign</figcaption></figure>
+</div>
+<div class="text">
+<p class="eyebrow">The goals</p>
+<h3>One page that is weird, clear, and still a real syllabus</h3>
+<ul>
+  <li>One page that can live on the Canvas homepage, with no hunting through pages</li>
+  <li>Clear, specific assignment information</li>
+  <li>A more professional look, with a tips and tricks section for students</li>
+  <li>Weird and unlike a typical syllabus, but fully functional as one</li>
+</ul>
+</div>
         </div>
       </div>
     </section>
 
-    <!-- USER PERSONA -->
     <section class="project-section">
       <div class="wrap">
         <div class="section-label">
@@ -88,41 +124,41 @@
           <h2 class="section-title">User Persona</h2>
         </div>
         <div>
-          <div class="text">
-            <p>This syllabus has two readers: the instructor who grades it and the students who rely on it. I designed for both.</p>
-          </div>
+<div class="text">
+<p class="eyebrow">Who it's for</p>
+<h3>A grader who believes in making by hand, and students who just want answers</h3>
+<p>This syllabus has two readers: the instructor who grades it and the students who rely on it. I designed for both.</p>
+</div>
+<div class="personas">
+  <article class="persona">
+    <h3>Rick Griffith <span class="persona-tag">Instructor + grader</span></h3>
+    <p><strong>Teaches by:</strong> projects, multimedia, and showing his own professional work often</p>
+    <p><strong>Believes in:</strong></p>
+    <ul>
+      <li>Quantity over quality. You find the quality in the mess</li>
+      <li>Taking inspiration from the world and from other designers</li>
+      <li>Making by hand, then turning it digital</li>
+      <li>Going above and beyond, because following the pattern leads to the "endless middle sea of mediocrity"</li>
+    </ul>
+    <p><strong>Needs from this syllabus:</strong> it should read like his class and hold up to his grading standards.</p>
+  </article>
 
-          <div class="personas">
-            <article class="persona">
-              <h3>Rick Griffith <span class="persona-tag">Instructor + grader</span></h3>
-              <p><strong>Teaches by:</strong> projects, multimedia, and showing his own professional work often</p>
-              <p><strong>Believes in:</strong></p>
-              <ul>
-                <li>Quantity over quality. You find the quality in the mess</li>
-                <li>Taking inspiration from the world and from other designers</li>
-                <li>Making by hand, then turning it digital</li>
-                <li>Going above and beyond, because following the pattern leads to the "endless middle sea of mediocrity"</li>
-              </ul>
-              <p><strong>Needs from this syllabus:</strong> it should read like his class and hold up to his grading standards.</p>
-            </article>
-
-            <article class="persona">
-              <h3>The ATLAS 2300 student <span class="persona-tag">Creative technologist</span></h3>
-              <p><strong>Who:</strong> creative technologists and would-be professional designers</p>
-              <p><strong>Frustrated by:</strong></p>
-              <ul>
-                <li>Assignment briefs that don't say what's expected</li>
-                <li>Busy layouts that bury the one thing they came to find</li>
-                <li>Not knowing what to ask their LA, or when</li>
-              </ul>
-              <p><strong>Needs from this syllabus:</strong> quick answers, clear expectations, and a plain explanation of what it takes to earn an A.</p>
-            </article>
-          </div>
+  <article class="persona">
+    <h3>The ATLAS 2300 student <span class="persona-tag">Creative technologist</span></h3>
+    <p><strong>Who:</strong> creative technologists and would-be professional designers</p>
+    <p><strong>Frustrated by:</strong></p>
+    <ul>
+      <li>Assignment briefs that don't say what's expected</li>
+      <li>Busy layouts that bury the one thing they came to find</li>
+      <li>Not knowing what to ask their LA, or when</li>
+    </ul>
+    <p><strong>Needs from this syllabus:</strong> quick answers, clear expectations, and a plain explanation of what it takes to earn an A.</p>
+  </article>
+</div>
         </div>
       </div>
     </section>
 
-    <!-- PROCESS -->
     <section class="project-section">
       <div class="wrap">
         <div class="section-label">
@@ -130,63 +166,55 @@
           <h2 class="section-title">Process</h2>
         </div>
         <div>
-              <div class="shots">
-              <figure>
-                <div class="shot"><img src="images/textsitesketches.png" alt="Early sketches and layout ideas"></div>
-                <figcaption>Sketches and layout ideas</figcaption>
-              </figure>
-              <figure>
-                <div class="shot"><img src="images/texture.png" alt="Hand-made paper textures"></div>
-                <figcaption>Handmade textures</figcaption>
-              </figure>
-            </div>
-            <div class="shots">
-              <figure>
-                <div class="shot"><img src="images/textfigma.png" alt="Grid layout in Figma"></div>
-                <figcaption>Layout in Figma</figcaption>
-              </figure>
-              <figure>
-                <div class="shot"><img src="images/patch.png" alt="Pastel pop-up patches"></div>
-                <figcaption>Pastel patches</figcaption>
-              </figure>
-            </div>
-          <div class="text">
-            <h3>Concept</h3>
-            <p>I wanted the site to feel handmade, like something that came out of Rick's class and not a template. That led to a few decisions:</p>
-            <ul>
-              <li><strong>Each section is its own pop-up button.</strong> Animation makes the content more engaging, and everything fits on one page.</li>
-              <li><strong>A video-game world.</strong> A Mario-like theme gives the site a sense of place and makes navigation feel like play.</li>
-              <li><strong>Bright, funky pastels</strong> with a ripped-paper texture on each patch to push the handmade feel.</li>
-              <li><strong>Intentionally off-balance.</strong> Nothing is symmetrical or perfect, which draws the eye. The text stays simple so the graphics can carry the attention.</li>
-            </ul>
-
-            <h3>New content</h3>
-            <p>I added sections the original didn't have to answer the problems I found:</p>
-            <ul>
-              <li><strong>Note on "Rick Grading":</strong> what it means and how to earn an A. Meeting the brief gets you a B; going above and beyond gets you the A.</li>
-              <li><strong>Tips &amp; Tricks:</strong> short, practical advice for students.</li>
-              <li><strong>Working with your LA:</strong> what to ask, when to ask, and how to make sure you've clarified, with examples.</li>
-            </ul>
-          </div>
+<div class="text">
+<p class="eyebrow">The concept</p>
+<h3>Handmade, game-like, and a little off-balance on purpose</h3>
+<p>I wanted the site to feel handmade, like something that came out of Rick's class and not a template. That led to a few decisions:</p>
+<ul>
+  <li><strong>Each section is its own pop-up button.</strong> Animation makes the content more engaging, and everything fits on one page.</li>
+  <li><strong>A video-game world.</strong> A Mario-like theme gives the site a sense of place and makes navigation feel like play.</li>
+  <li><strong>Bright, funky pastels</strong> with a ripped-paper texture on each patch to push the handmade feel.</li>
+  <li><strong>Intentionally off-balance.</strong> Nothing is symmetrical or perfect, which draws the eye. The text stays simple so the graphics can carry the attention.</li>
+</ul>
+</div>
+<div class="shots">
+  <figure><div class="shot"><img src="images/textsitesketches.png" alt="Early sketches and layout ideas"></div><figcaption>Sketching the layout first</figcaption></figure>
+  <figure><div class="shot"><img src="images/texture.png" alt="Hand-made paper textures"></div><figcaption>Handmade paper textures for the patches</figcaption></figure>
+  <figure><div class="shot"><img src="images/textfigma.png" alt="Grid layout in Figma"></div><figcaption>The grid, built out in Figma</figcaption></figure>
+  <figure><div class="shot"><img src="images/patch.png" alt="Pastel pop-up patches"></div><figcaption>Pastel patches with ripped-paper edges</figcaption></figure>
+</div>
+<div class="text">
+<p class="eyebrow">What was missing</p>
+<h3>Three things the original never answered</h3>
+<p>I added sections the original didn't have to answer the problems I found:</p>
+<ul>
+  <li><strong>Note on "Rick Grading":</strong> what it means and how to earn an A. Meeting the brief gets you a B; going above and beyond gets you the A.</li>
+  <li><strong>Tips &amp; Tricks:</strong> short, practical advice for students.</li>
+  <li><strong>Working with your LA:</strong> what to ask, when to ask, and how to make sure you've clarified, with examples.</li>
+</ul>
+</div>
         </div>
       </div>
     </section>
 
-    <!-- FINAL SITE -->
     <section class="project-section">
       <div class="wrap">
         <div class="section-label">
           <span class="big">04</span>
-          <h2 class="section-title">Final Site</h2>
+          <h2 class="section-title">Impact</h2>
         </div>
         <div>
-          <div class="text">
-            <p>The finished syllabus is a single page where every section, from course policies to grading to tips and tricks, opens from its own button. It keeps the original's best parts, like the clear grading breakdown and a short length, and adds the clarity and personality the original was missing.</p>
-            <p><a class="btn-link" href="https://emmahuberty88-afk.github.io/TextSyllabus/" target="_blank" rel="noopener">View the finished site <span aria-hidden="true">&rarr;</span></a></p>
-          </div>
+<div class="text">
+<p class="eyebrow">The result</p>
+<h3>One page where every section is a button</h3>
+<p>The finished syllabus is a single page where every section, from course policies to grading to tips and tricks, opens from its own button. It keeps the original's best parts, like the clear grading breakdown and a short length, and adds the clarity and personality the original was missing.</p>
+<p><a class="btn-link" href="https://emmahuberty88-afk.github.io/TextSyllabus/" target="_blank" rel="noopener">View the finished site <span aria-hidden="true">&rarr;</span></a></p>
+</div>
+          <!-- ADD (optional): a short 'What I'd do differently' story block here, copy one of the story blocks above -->
         </div>
       </div>
     </section>
+
   </main>
 
   <footer class="site-footer">

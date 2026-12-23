@@ -37,6 +37,10 @@
   --impact-at: .72s;     /* when the shake starts (just before the fall ends) */
   --shake-time: .9s;     /* how long things rattle */
 
+  /* lightning arrows (problem -> solution) */
+  --zap: #1fb3a1;
+  --zap-glow: rgba(80, 230, 215, .8);
+
   /* tallest a fitted hero image can be (about the height of the old landscape block) */
   --hero-max-h: 480px;
 }
@@ -92,42 +96,12 @@ a:hover { background: var(--flame); text-decoration-color: var(--ink); }
   padding-left: 1rem; border-left: 8px solid var(--flame);
   font-size: 1.3rem; font-weight: 500; line-height: 1.35;
 }
-.portrait-wrap { position: relative; z-index: 5; width: 100%; max-width: 420px; justify-self: end; }
 .portrait {
-  display: block; width: 100%; aspect-ratio: 1 / 1;
+  width: 100%; max-width: 420px; aspect-ratio: 1 / 1;
+  justify-self: end;
   object-fit: cover;
   border: var(--line); box-shadow: var(--shadow);
 }
-
-/* --- "About me" speech cloud: pops up when you hover (or tap / focus) the portrait ---
-   The cloud outline is the SVG below, so its colors are written in directly:
-   fill #F4EFE6 (light bone), stroke #68534D (taupe). Edit them inside the url(...) if you change the palette. */
-.speech {
-  position: absolute; top: calc(100% + 30px); right: 0;
-  width: min(560px, calc(100vw - 3rem));
-  padding: 8.5% 10%;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 290' preserveAspectRatio='none'%3E%3Cpath d='M39 37.5A34.43 34.43 0 0 1 107.86 37.5A34.43 34.43 0 0 1 176.71 37.5A34.43 34.43 0 0 1 245.57 37.5A34.43 34.43 0 0 1 314.43 37.5A34.43 34.43 0 0 1 383.29 37.5A34.43 34.43 0 0 1 452.14 37.5A34.43 34.43 0 0 1 521 37.5A35.83 35.83 0 0 1 521 109.17A35.83 35.83 0 0 1 521 180.83A35.83 35.83 0 0 1 521 252.5A34.43 34.43 0 0 1 452.14 252.5A34.43 34.43 0 0 1 383.29 252.5A34.43 34.43 0 0 1 314.43 252.5A34.43 34.43 0 0 1 245.57 252.5A34.43 34.43 0 0 1 176.71 252.5A34.43 34.43 0 0 1 107.86 252.5A34.43 34.43 0 0 1 39 252.5A35.83 35.83 0 0 1 39 180.83A35.83 35.83 0 0 1 39 109.17A35.83 35.83 0 0 1 39 37.5Z' fill='%23F4EFE6' stroke='%2368534D' stroke-width='3' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-  filter: drop-shadow(8px 8px 0 var(--ink));
-  color: var(--text);
-  opacity: 0; visibility: hidden;
-  transform: scale(.55) rotate(-3deg); transform-origin: 85% 0;
-  transition: opacity .18s .3s, transform .18s .3s, visibility 0s .5s;   /* small delay so a slip of the mouse doesn't close it */
-}
-.speech::before {             /* invisible bridge so the cloud stays open while the mouse travels to it */
-  content: ""; position: absolute; left: 0; right: 0; top: -34px; height: 34px;
-}
-.portrait-wrap:hover .speech,
-.portrait-wrap:focus-within .speech {
-  opacity: 1; visibility: visible; transform: none;
-  transition: opacity .15s, transform .4s cubic-bezier(.34, 1.56, .64, 1), visibility 0s;
-}
-.speech p { margin: 0; font-size: 1.02rem; font-weight: 500; line-height: 1.42; }
-.speech strong { font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
-.speech-dots i {              /* the little thought bubbles leading up to the photo */
-  position: absolute; display: block; border: 2px solid var(--ink); border-radius: 50%; background: #F4EFE6;
-}
-.speech-dots i:nth-child(1) { width: 15px; height: 15px; top: -21px; right: 18%; }
-.speech-dots i:nth-child(2) { width: 9px;  height: 9px;  top: -31px; right: 21%; }
 
 /* geometric composition (only used if you swap the portrait back out) */
 .composition {
@@ -373,6 +347,86 @@ li:nth-child(3n)   .num { background: var(--ink); color: var(--bone); }
   82% { transform: translate(-1px, -1px); }
 }
 
+/* ============ 8. STORY LAYOUT (project pages) ============
+   Each beat of a project is: small label (.eyebrow) + a headline that is a full
+   sentence (h3). Read just the headlines and you get the story. */
+.project-section .text h3 {
+  margin: 0 0 .75rem;
+  font-size: clamp(1.4rem, 2.4vw, 1.85rem); font-weight: 800;
+  line-height: 1.15; letter-spacing: -.015em;
+}
+.eyebrow {
+  margin: 0 0 .35rem; font-size: .8rem; font-weight: 800;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--flame);
+}
+.project-section .text + .text,
+.project-section .cs + .text,
+.project-section .shots + .text,
+.project-section .pshots + .text { margin-top: 3.25rem; }
+.project-section .text h4 {
+  margin: 1.5rem 0 .5rem; padding-bottom: .3rem; border-bottom: var(--line);
+  font-size: .85rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+}
+.hero-note { margin: 1.25rem 0 0; font-size: .95rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.hero-frame--square { aspect-ratio: 1 / 1; }
+
+/* --- quick facts strip under the hero: role, team, timeline, tools, skills --- */
+.facts {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1.75rem 2rem; margin: 0 0 3.5rem; padding: 2rem 0 0; border-top: var(--line);
+}
+.facts dt {
+  display: flex; align-items: center; gap: .5rem; margin: 0 0 .5rem;
+  font-size: .8rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
+}
+.facts dt::before { content: ""; width: 10px; height: 10px; background: var(--flame); flex: none; }
+.facts dd { margin: 0; font-size: 1.05rem; line-height: 1.45; }
+.facts ul { list-style: none; margin: 0; padding: 0; }
+.facts li + li { margin-top: .2rem; }
+
+/* --- challenge -> solution rows: problem, lightning arrow, solution --- */
+.cs { display: grid; gap: 1.75rem; margin-top: 1.75rem; padding-right: 8px; }
+.cs-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) 84px minmax(0, 1fr);
+  align-items: stretch; gap: .5rem;
+}
+.cs-problem, .cs-solution {
+  margin: 0; padding: 1rem 1.15rem 1.2rem;
+  background: var(--bone); border: var(--line); box-shadow: 5px 5px 0 var(--ink);
+  font-size: 1.02rem; line-height: 1.5;
+}
+.cs-problem  { border-top: 10px solid var(--flame); }
+.cs-solution { border-top: 10px solid var(--teal); background: color-mix(in srgb, var(--bone) 45%, white); }
+.cs-tag { display: block; margin-bottom: .4rem; font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.cs-arrow { display: grid; place-items: center; }
+.cs-arrow svg {
+  display: block; width: 100%; height: auto; overflow: visible;
+  color: var(--zap); filter: drop-shadow(0 0 4px var(--zap-glow));
+}
+
+/* reveal: problem fades up, the bolt zaps in left to right, then the solution appears.
+   Only active when script.js adds .reveal-ready (so it never hides content without JS). */
+.reveal-ready .cs-problem,
+.reveal-ready .cs-solution { opacity: 0; transform: translateY(18px); }
+.reveal-ready .cs-arrow svg { opacity: 0; clip-path: inset(-40% 100% -40% 0); }
+.reveal-ready .cs-row.is-in .cs-problem  { animation: cs-in .5s ease-out forwards; }
+.reveal-ready .cs-row.is-in .cs-arrow svg {
+  animation: zap-draw .5s steps(9, end) .55s forwards, zap-flicker 1s steps(1, end) .55s forwards;
+}
+.reveal-ready .cs-row.is-in .cs-solution { animation: cs-in .5s ease-out 1.2s forwards; }
+@keyframes cs-in { to { opacity: 1; transform: none; } }
+@keyframes zap-draw { to { clip-path: inset(-40% -10% -40% 0); } }
+@keyframes zap-flicker {
+  0%   { opacity: 0; filter: drop-shadow(0 0 2px var(--zap-glow)); }
+  10%  { opacity: 1; filter: drop-shadow(0 0 10px var(--zap-glow)); }
+  20%  { opacity: .25; }
+  30%  { opacity: 1; filter: drop-shadow(0 0 12px var(--zap-glow)); }
+  44%  { opacity: .45; }
+  56%  { opacity: 1; }
+  70%  { opacity: .7; filter: drop-shadow(0 0 3px var(--zap-glow)); }
+  100% { opacity: 1; filter: drop-shadow(0 0 5px var(--zap-glow)); }
+}
+
 /* ============ 7. RESPONSIVE + REDUCED MOTION ============ */
 @media (max-width: 820px) {
   .masthead .wrap,
@@ -380,19 +434,22 @@ li:nth-child(3n)   .num { background: var(--ink); color: var(--bone); }
   .hero--landscape,
   .project-section .wrap { grid-template-columns: 1fr; gap: 2rem; }
   .composition { justify-self: start; max-width: 260px; }
-  .portrait-wrap { justify-self: start; }
-  .speech { right: auto; left: 0; transform-origin: 15% 0; }
-  .speech-dots i:nth-child(1) { right: auto; left: 18%; }
-  .speech-dots i:nth-child(2) { right: auto; left: 15%; }
+  .portrait { justify-self: start; }
   .name { font-size: clamp(3rem, 16vw, 6rem); }
   .section-label { position: static; display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
   .section-label .big { font-size: 3.5rem; }
   .section-label .section-title { margin: 0; }
 }
 
+@media (max-width: 720px) {
+  .cs-row { grid-template-columns: 1fr; gap: .25rem; }
+  .cs-arrow { height: 76px; }
+  .cs-arrow svg { width: 76px; transform: rotate(90deg); }   /* the bolt points down when stacked */
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .card { transition: none; }
-  .speech { transform: none; transition: opacity .01s; }
+  .cs-problem, .cs-solution, .cs-arrow svg { opacity: 1; transform: none; clip-path: none; animation: none; }
   .name span, .masthead .contact, .masthead .tagline, .masthead .portrait, .work { animation: none; }
 }

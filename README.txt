@@ -1,10 +1,7 @@
-Put your images in this folder. File names the pages expect:
-
-index.html:
-  Emma2.jpg, night-run-thumb.jpg, project-2-thumb.jpg, project-3-thumb.jpg
-
-project-1.html:
-  night-run-hero.jpg, requirements-sketch.jpg, process-circuit.jpg,
-  process-led-matrix.jpg, video-poster.jpg, impact-night.jpg, impact-stats.jpg
-
-Tip: keep each image under ~500 KB (resize to ~1600px wide) so pages load fast.
+Replace these in your portfolio folder:
+  index.html, about.html (new), project-1.html ... project-5.html
+  styles.css, script.js, cursor-blocks.js
+Add this folder + file if you haven't already:
+  files/Emma-Huberty-CV.pdf
+Unchanged: your images/ and videos/ folders (every image path is the same as before).
+Search the project pages for "EDIT:" to find the timeline boxes that need real durations.
